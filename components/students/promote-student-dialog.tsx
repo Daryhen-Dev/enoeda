@@ -20,6 +20,7 @@ import {
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -196,85 +197,87 @@ export function PromoteStudentDialog({
 
             <form
               onSubmit={handleSubmit}
-              className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+              className="flex min-h-0 flex-1 flex-col"
             >
-              <FieldGroup>
-                <Field>
-                  <FieldLabel>{PROGRESS_MESSAGES.TARGET_LEVEL_LABEL}</FieldLabel>
-                  <Select
-                    value={levelId}
-                    onValueChange={(value) => {
-                      setLevelId(value ?? "")
-                      setReadiness(null)
-                    }}
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue
-                        placeholder={PROGRESS_MESSAGES.TARGET_LEVEL_PLACEHOLDER}
-                      >
-                        {selectedLevel
-                          ? `${selectedLevel.sort_order}. ${selectedLevel.name}`
-                          : null}
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      {levels.map((level) => (
-                        <SelectItem key={level.id} value={level.id}>
-                          {level.sort_order}. {level.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-
-                {readiness && (
-                  <div className="rounded-md border p-3 text-sm">
-                    <Badge
-                      variant={readiness.meets_requirement ? "default" : "secondary"}
+              <SheetBody>
+                <FieldGroup>
+                  <Field>
+                    <FieldLabel>{PROGRESS_MESSAGES.TARGET_LEVEL_LABEL}</FieldLabel>
+                    <Select
+                      value={levelId}
+                      onValueChange={(value) => {
+                        setLevelId(value ?? "")
+                        setReadiness(null)
+                      }}
                     >
-                      {readiness.meets_requirement
-                        ? PROGRESS_MESSAGES.READINESS_MEETS
-                        : PROGRESS_MESSAGES.READINESS_NOT_MEETS}
-                    </Badge>
-                    <div className="mt-2 flex gap-4 text-xs text-muted-foreground">
-                      <span>
-                        {PROGRESS_MESSAGES.ATTENDED_LABEL}: {readiness.attended}
-                      </span>
-                      <span>
-                        {PROGRESS_MESSAGES.REQUIRED_LABEL}: {readiness.required}
-                      </span>
+                      <SelectTrigger className="w-full">
+                        <SelectValue
+                          placeholder={PROGRESS_MESSAGES.TARGET_LEVEL_PLACEHOLDER}
+                        >
+                          {selectedLevel
+                            ? `${selectedLevel.sort_order}. ${selectedLevel.name}`
+                            : null}
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        {levels.map((level) => (
+                          <SelectItem key={level.id} value={level.id}>
+                            {level.sort_order}. {level.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+
+                  {readiness && (
+                    <div className="rounded-md border p-3 text-sm">
+                      <Badge
+                        variant={readiness.meets_requirement ? "default" : "secondary"}
+                      >
+                        {readiness.meets_requirement
+                          ? PROGRESS_MESSAGES.READINESS_MEETS
+                          : PROGRESS_MESSAGES.READINESS_NOT_MEETS}
+                      </Badge>
+                      <div className="mt-2 flex gap-4 text-xs text-muted-foreground">
+                        <span>
+                          {PROGRESS_MESSAGES.ATTENDED_LABEL}: {readiness.attended}
+                        </span>
+                        <span>
+                          {PROGRESS_MESSAGES.REQUIRED_LABEL}: {readiness.required}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                <Field>
-                  <FieldLabel htmlFor="promote-observations">
-                    {PROGRESS_MESSAGES.OBSERVATIONS_LABEL}
-                  </FieldLabel>
-                  <Input
-                    id="promote-observations"
-                    type="text"
-                    value={observations}
-                    onChange={(event) => setObservations(event.target.value)}
-                    placeholder={PROGRESS_MESSAGES.OBSERVATIONS_PLACEHOLDER}
-                    maxLength={500}
-                  />
-                </Field>
+                  <Field>
+                    <FieldLabel htmlFor="promote-observations">
+                      {PROGRESS_MESSAGES.OBSERVATIONS_LABEL}
+                    </FieldLabel>
+                    <Input
+                      id="promote-observations"
+                      type="text"
+                      value={observations}
+                      onChange={(event) => setObservations(event.target.value)}
+                      placeholder={PROGRESS_MESSAGES.OBSERVATIONS_PLACEHOLDER}
+                      maxLength={500}
+                    />
+                  </Field>
 
-                {error && <FieldError>{error}</FieldError>}
-              </FieldGroup>
+                  {error && <FieldError>{error}</FieldError>}
+                </FieldGroup>
 
-              <Button
-                type="submit"
-                disabled={
-                  isPending || !levelId || readiness?.meets_requirement === false
-                }
-                className="self-start"
-              >
-                {isPending
-                  ? PROGRESS_MESSAGES.PROMOTING
-                  : PROGRESS_MESSAGES.PROMOTE_ACTION}
-              </Button>
+                <Button
+                  type="submit"
+                  disabled={
+                    isPending || !levelId || readiness?.meets_requirement === false
+                  }
+                  className="self-start"
+                >
+                  {isPending
+                    ? PROGRESS_MESSAGES.PROMOTING
+                    : PROGRESS_MESSAGES.PROMOTE_ACTION}
+                </Button>
+              </SheetBody>
             </form>
           </SheetContent>
         </Sheet>

@@ -10,6 +10,7 @@ import { AttendanceSheet } from "@/components/attendance/attendance-sheet"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -106,7 +107,7 @@ export function AttendanceSheetDialog({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex-1 overflow-y-auto px-4 py-2">
+        <SheetBody>
           {isLoading ? (
             <div role="status" aria-live="polite" className="flex flex-col gap-3">
               <span className="sr-only">{COMMON_MESSAGES.LOADING}</span>
@@ -140,7 +141,7 @@ export function AttendanceSheetDialog({
               onSuccess={() => setIsOpen(false)}
             />
           )}
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   )

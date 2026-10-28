@@ -6,6 +6,7 @@ import { PlusIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -42,12 +43,12 @@ export function ConductRegisterSheet({
         <PlusIcon className="size-4" />
         {CONDUCT_RECORDS_MESSAGES.REGISTER_TRIGGER}
       </SheetTrigger>
-      <SheetContent side="right" size="content" className="overflow-y-auto">
+      <SheetContent side="right" size="content">
         <SheetHeader>
           <SheetTitle>{CONDUCT_MESSAGES.CREATE_TITLE}</SheetTitle>
           <SheetDescription>{CONDUCT_MESSAGES.CREATE_DESCRIPTION}</SheetDescription>
         </SheetHeader>
-        <div className="px-4 pb-4">
+        <SheetBody>
           <ConductQuickEntry
             branchId={branchId}
             todayDateOnly={todayDateOnly}
@@ -57,7 +58,7 @@ export function ConductRegisterSheet({
               notifyConductRecordCreated()
             }}
           />
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   )

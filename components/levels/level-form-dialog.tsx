@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -143,69 +144,71 @@ export function LevelFormDialog({
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="level-name">
-                {LEVEL_MESSAGES.NAME_LABEL}
-              </FieldLabel>
-              <Input
-                id="level-name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="level-color">
-                {LEVEL_MESSAGES.COLOR_LABEL}
-              </FieldLabel>
-              <Input
-                id="level-color"
-                type="text"
-                value={color}
-                onChange={(e) => setColor(e.target.value)}
-                placeholder="#FFD700"
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="level-sort-order">
-                {LEVEL_MESSAGES.SORT_ORDER_LABEL}
-              </FieldLabel>
-              <Input
-                id="level-sort-order"
-                type="number"
-                min={0}
-                value={sortOrder}
-                onChange={(e) => setSortOrder(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="level-required-sessions">
-                {LEVEL_MESSAGES.REQUIRED_SESSIONS_LABEL}
-              </FieldLabel>
-              <Input
-                id="level-required-sessions"
-                type="number"
-                min={0}
-                value={requiredSessions}
-                onChange={(e) => setRequiredSessions(e.target.value)}
-                required
-              />
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="level-name">
+                  {LEVEL_MESSAGES.NAME_LABEL}
+                </FieldLabel>
+                <Input
+                  id="level-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="level-color">
+                  {LEVEL_MESSAGES.COLOR_LABEL}
+                </FieldLabel>
+                <Input
+                  id="level-color"
+                  type="text"
+                  value={color}
+                  onChange={(e) => setColor(e.target.value)}
+                  placeholder="#FFD700"
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="level-sort-order">
+                  {LEVEL_MESSAGES.SORT_ORDER_LABEL}
+                </FieldLabel>
+                <Input
+                  id="level-sort-order"
+                  type="number"
+                  min={0}
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="level-required-sessions">
+                  {LEVEL_MESSAGES.REQUIRED_SESSIONS_LABEL}
+                </FieldLabel>
+                <Input
+                  id="level-required-sessions"
+                  type="number"
+                  min={0}
+                  value={requiredSessions}
+                  onChange={(e) => setRequiredSessions(e.target.value)}
+                  required
+                />
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button
-            type="submit"
-            disabled={isPending || !name || sortOrder === ""}
-            className="self-start"
-          >
-            {isPending ? LEVEL_MESSAGES.SAVING : COMMON_MESSAGES.SAVE}
-          </Button>
+            <Button
+              type="submit"
+              disabled={isPending || !name || sortOrder === ""}
+              className="self-start"
+            >
+              {isPending ? LEVEL_MESSAGES.SAVING : COMMON_MESSAGES.SAVE}
+            </Button>
+          </SheetBody>
         </form>
       </SheetContent>
     </Sheet>

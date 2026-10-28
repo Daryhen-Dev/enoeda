@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -76,40 +77,42 @@ export function DisciplineCreateDialog() {
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="new-discipline-name">
-                {DISCIPLINE_FORM_MESSAGES.NAME_LABEL}
-              </FieldLabel>
-              <Input
-                id="new-discipline-name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="new-discipline-code">
-                {DISCIPLINE_FORM_MESSAGES.CODE_LABEL}
-              </FieldLabel>
-              <Input
-                id="new-discipline-code"
-                type="text"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                required
-                pattern="^[a-z0-9-]+$"
-              />
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+          <SheetBody>
+            <FieldGroup>
+              <Field data-invalid={Boolean(error)}>
+                <FieldLabel htmlFor="new-discipline-name">
+                  {DISCIPLINE_FORM_MESSAGES.NAME_LABEL}
+                </FieldLabel>
+                <Input
+                  id="new-discipline-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="new-discipline-code">
+                  {DISCIPLINE_FORM_MESSAGES.CODE_LABEL}
+                </FieldLabel>
+                <Input
+                  id="new-discipline-code"
+                  type="text"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  required
+                  pattern="^[a-z0-9-]+$"
+                />
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button type="submit" disabled={isPending || !name || !code} className="self-start">
-            {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
-          </Button>
+            <Button type="submit" disabled={isPending || !name || !code} className="self-start">
+              {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
+            </Button>
+          </SheetBody>
         </form>
       </SheetContent>
     </Sheet>

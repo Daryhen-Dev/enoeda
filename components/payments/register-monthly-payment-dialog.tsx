@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -344,184 +345,186 @@ export function RegisterMonthlyPaymentDialog({
           </SheetDescription>
         </SheetHeader>
 
-        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col gap-4 px-4">
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="pay-amount">
-                {PAYMENT_MESSAGES.AMOUNT_LABEL}
-              </FieldLabel>
-              <Input
-                id="pay-amount"
-                type="number"
-                step="0.01"
-                min="0"
-                value={amount}
-                onChange={(event) => setAmount(event.target.value)}
-                required
-              />
-            </Field>
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="pay-amount">
+                  {PAYMENT_MESSAGES.AMOUNT_LABEL}
+                </FieldLabel>
+                <Input
+                  id="pay-amount"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value={amount}
+                  onChange={(event) => setAmount(event.target.value)}
+                  required
+                />
+              </Field>
 
-            {isEasyMode ? (
-              <>
-                <div className="grid grid-cols-2 gap-3">
-                  <Field>
-                    <FieldLabel htmlFor="pay-month">
-                      {PAYMENT_MESSAGES.PAYMENT_MONTH_LABEL}
-                    </FieldLabel>
-                    <Select
-                      value={singleMonth.month}
-                      onValueChange={(value) =>
-                        setSingleMonth((current) => ({
-                          ...current,
-                          month: value ?? "",
-                        }))
-                      }
-                    >
-                      <SelectTrigger id="pay-month" className="w-full">
-                        <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
-                          {singleMonth.month
-                            ? formatMonth(singleMonth.month)
-                            : PAYMENT_MESSAGES.PAYMENT_MONTH_LABEL}
-                        </span>
-                      </SelectTrigger>
-                      <SelectContent>{MONTH_VALUES.map((month) => <SelectItem key={month} value={month}>{formatMonth(month)}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="pay-month-year">
-                      {PAYMENT_MESSAGES.CALENDAR_YEAR_LABEL}
-                    </FieldLabel>
-                    <Select
-                      value={singleMonth.year}
-                      onValueChange={(value) =>
-                        setSingleMonth((current) => ({
-                          ...current,
-                          year: value ?? "",
-                        }))
-                      }
-                    >
-                      <SelectTrigger id="pay-month-year" className="w-full">
-                        <SelectValue className="min-w-0" />
-                      </SelectTrigger>
-                      <SelectContent>{calendarYears.map((year) => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </Field>
-                </div>
-                <p className="text-sm text-muted-foreground" aria-live="polite">
-                  {PAYMENT_MESSAGES.COVERAGE_MONTH_COUNT(1)}
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="grid grid-cols-2 gap-3">
-                  <Field>
-                    <FieldLabel htmlFor="pay-start-year">
-                      {PAYMENT_MESSAGES.CALENDAR_YEAR_LABEL} inicial
-                    </FieldLabel>
-                    <Select value={startYear} onValueChange={(value) => setStartYear(value ?? "")}>
-                      <SelectTrigger id="pay-start-year" className="w-full"><SelectValue className="min-w-0" /></SelectTrigger>
-                      <SelectContent>{calendarYears.map((year) => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="pay-first-month">{PAYMENT_MESSAGES.FIRST_MONTH_LABEL}</FieldLabel>
-                    <Select value={startMonth} onValueChange={(value) => {
-                      setStartMonth(value ?? "")
-                      setRangeInteracted(true)
-                    }}>
-                      <SelectTrigger id="pay-first-month" className="w-full" aria-invalid={showRangeError || undefined}>
-                        <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
-                          {startMonth
-                            ? formatMonth(startMonth)
-                            : PAYMENT_MESSAGES.FIRST_MONTH_LABEL}
-                        </span>
-                      </SelectTrigger>
-                      <SelectContent>{MONTH_VALUES.map((month) => <SelectItem key={month} value={month}>{formatMonth(month)}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="pay-end-year">
-                      {PAYMENT_MESSAGES.CALENDAR_YEAR_LABEL} final
-                    </FieldLabel>
-                    <Select value={endYear} onValueChange={(value) => setEndYear(value ?? "")}>
-                      <SelectTrigger id="pay-end-year" className="w-full"><SelectValue className="min-w-0" /></SelectTrigger>
-                      <SelectContent>{calendarYears.map((year) => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="pay-last-month">{PAYMENT_MESSAGES.LAST_MONTH_LABEL}</FieldLabel>
-                    <Select value={endMonth} onValueChange={(value) => {
-                      setEndMonth(value ?? "")
-                      setRangeInteracted(true)
-                    }}>
-                      <SelectTrigger id="pay-last-month" className="w-full" aria-invalid={showRangeError || undefined} aria-describedby="pay-month-range-error">
-                        <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
-                          {endMonth
-                            ? formatMonth(endMonth)
-                            : PAYMENT_MESSAGES.LAST_MONTH_LABEL}
-                        </span>
-                      </SelectTrigger>
-                      <SelectContent>{MONTH_VALUES.map((month) => <SelectItem key={month} value={month}>{formatMonth(month)}</SelectItem>)}</SelectContent>
-                    </Select>
-                  </Field>
-                </div>
-                {coverageMonthCount > 0 && !isMonthRangeInvalid && (
+              {isEasyMode ? (
+                <>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field>
+                      <FieldLabel htmlFor="pay-month">
+                        {PAYMENT_MESSAGES.PAYMENT_MONTH_LABEL}
+                      </FieldLabel>
+                      <Select
+                        value={singleMonth.month}
+                        onValueChange={(value) =>
+                          setSingleMonth((current) => ({
+                            ...current,
+                            month: value ?? "",
+                          }))
+                        }
+                      >
+                        <SelectTrigger id="pay-month" className="w-full">
+                          <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
+                            {singleMonth.month
+                              ? formatMonth(singleMonth.month)
+                              : PAYMENT_MESSAGES.PAYMENT_MONTH_LABEL}
+                          </span>
+                        </SelectTrigger>
+                        <SelectContent>{MONTH_VALUES.map((month) => <SelectItem key={month} value={month}>{formatMonth(month)}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="pay-month-year">
+                        {PAYMENT_MESSAGES.CALENDAR_YEAR_LABEL}
+                      </FieldLabel>
+                      <Select
+                        value={singleMonth.year}
+                        onValueChange={(value) =>
+                          setSingleMonth((current) => ({
+                            ...current,
+                            year: value ?? "",
+                          }))
+                        }
+                      >
+                        <SelectTrigger id="pay-month-year" className="w-full">
+                          <SelectValue className="min-w-0" />
+                        </SelectTrigger>
+                        <SelectContent>{calendarYears.map((year) => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </Field>
+                  </div>
                   <p className="text-sm text-muted-foreground" aria-live="polite">
-                    {PAYMENT_MESSAGES.COVERAGE_MONTH_COUNT(coverageMonthCount)}
+                    {PAYMENT_MESSAGES.COVERAGE_MONTH_COUNT(1)}
                   </p>
-                )}
-                {showRangeError && (
-                  <FieldError id="pay-month-range-error">
-                    {coverageMonthCount < 1
-                      ? PAYMENT_MESSAGES.MONTH_RANGE_INVALID
-                      : PAYMENT_MESSAGES.PERIOD_MAX_24_MONTHS}
-                  </FieldError>
-                )}
-              </>
-            )}
+                </>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Field>
+                      <FieldLabel htmlFor="pay-start-year">
+                        {PAYMENT_MESSAGES.CALENDAR_YEAR_LABEL} inicial
+                      </FieldLabel>
+                      <Select value={startYear} onValueChange={(value) => setStartYear(value ?? "")}>
+                        <SelectTrigger id="pay-start-year" className="w-full"><SelectValue className="min-w-0" /></SelectTrigger>
+                        <SelectContent>{calendarYears.map((year) => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="pay-first-month">{PAYMENT_MESSAGES.FIRST_MONTH_LABEL}</FieldLabel>
+                      <Select value={startMonth} onValueChange={(value) => {
+                        setStartMonth(value ?? "")
+                        setRangeInteracted(true)
+                      }}>
+                        <SelectTrigger id="pay-first-month" className="w-full" aria-invalid={showRangeError || undefined}>
+                          <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
+                            {startMonth
+                              ? formatMonth(startMonth)
+                              : PAYMENT_MESSAGES.FIRST_MONTH_LABEL}
+                          </span>
+                        </SelectTrigger>
+                        <SelectContent>{MONTH_VALUES.map((month) => <SelectItem key={month} value={month}>{formatMonth(month)}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="pay-end-year">
+                        {PAYMENT_MESSAGES.CALENDAR_YEAR_LABEL} final
+                      </FieldLabel>
+                      <Select value={endYear} onValueChange={(value) => setEndYear(value ?? "")}>
+                        <SelectTrigger id="pay-end-year" className="w-full"><SelectValue className="min-w-0" /></SelectTrigger>
+                        <SelectContent>{calendarYears.map((year) => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="pay-last-month">{PAYMENT_MESSAGES.LAST_MONTH_LABEL}</FieldLabel>
+                      <Select value={endMonth} onValueChange={(value) => {
+                        setEndMonth(value ?? "")
+                        setRangeInteracted(true)
+                      }}>
+                        <SelectTrigger id="pay-last-month" className="w-full" aria-invalid={showRangeError || undefined} aria-describedby="pay-month-range-error">
+                          <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
+                            {endMonth
+                              ? formatMonth(endMonth)
+                              : PAYMENT_MESSAGES.LAST_MONTH_LABEL}
+                          </span>
+                        </SelectTrigger>
+                        <SelectContent>{MONTH_VALUES.map((month) => <SelectItem key={month} value={month}>{formatMonth(month)}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </Field>
+                  </div>
+                  {coverageMonthCount > 0 && !isMonthRangeInvalid && (
+                    <p className="text-sm text-muted-foreground" aria-live="polite">
+                      {PAYMENT_MESSAGES.COVERAGE_MONTH_COUNT(coverageMonthCount)}
+                    </p>
+                  )}
+                  {showRangeError && (
+                    <FieldError id="pay-month-range-error">
+                      {coverageMonthCount < 1
+                        ? PAYMENT_MESSAGES.MONTH_RANGE_INVALID
+                        : PAYMENT_MESSAGES.PERIOD_MAX_24_MONTHS}
+                    </FieldError>
+                  )}
+                </>
+              )}
 
-            <Button
-              type="button"
-              variant="link"
-              size="sm"
-              className="h-auto self-start px-0"
-              onClick={isEasyMode ? showAdvancedMode : showEasyMode}
-            >
-              {isEasyMode
-                ? PAYMENT_MESSAGES.PAY_MULTIPLE_MONTHS_ACTION
-                : PAYMENT_MESSAGES.PAY_SINGLE_MONTH_ACTION}
-            </Button>
+              <Button
+                type="button"
+                variant="link"
+                size="sm"
+                className="h-auto self-start px-0"
+                onClick={isEasyMode ? showAdvancedMode : showEasyMode}
+              >
+                {isEasyMode
+                  ? PAYMENT_MESSAGES.PAY_MULTIPLE_MONTHS_ACTION
+                  : PAYMENT_MESSAGES.PAY_SINGLE_MONTH_ACTION}
+              </Button>
 
-            <Field>
-              <FieldLabel htmlFor="pay-date">
-                {PAYMENT_MESSAGES.PAYMENT_DATE_LABEL}
-              </FieldLabel>
-              <Input
-                id="pay-date"
-                type="date"
-                value={paymentDate}
-                onChange={(event) => setPaymentDate(event.target.value)}
-              />
-            </Field>
+              <Field>
+                <FieldLabel htmlFor="pay-date">
+                  {PAYMENT_MESSAGES.PAYMENT_DATE_LABEL}
+                </FieldLabel>
+                <Input
+                  id="pay-date"
+                  type="date"
+                  value={paymentDate}
+                  onChange={(event) => setPaymentDate(event.target.value)}
+                />
+              </Field>
 
-            <Field>
-              <FieldLabel htmlFor="pay-note">
-                {PAYMENT_MESSAGES.NOTE_LABEL}
-              </FieldLabel>
-              <Input
-                id="pay-note"
-                type="text"
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-                placeholder={PAYMENT_MESSAGES.NOTE_PLACEHOLDER}
-                maxLength={500}
-              />
-            </Field>
+              <Field>
+                <FieldLabel htmlFor="pay-note">
+                  {PAYMENT_MESSAGES.NOTE_LABEL}
+                </FieldLabel>
+                <Input
+                  id="pay-note"
+                  type="text"
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                  placeholder={PAYMENT_MESSAGES.NOTE_PLACEHOLDER}
+                  maxLength={500}
+                />
+              </Field>
 
-            {error && <FieldError id="pay-payment-error">{error}</FieldError>}
-          </FieldGroup>
+              {error && <FieldError id="pay-payment-error">{error}</FieldError>}
+            </FieldGroup>
+          </SheetBody>
 
-          <SheetFooter className="-mx-4">
+          <SheetFooter>
             <SheetClose
               render={
                 <Button type="button" variant="outline" disabled={isPending} />

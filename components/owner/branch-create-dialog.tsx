@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -79,49 +80,51 @@ export function BranchCreateDialog() {
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor="new-branch-name">
-                {OWNER_MESSAGES.BRANCH_NAME}
-              </FieldLabel>
-              <Input
-                id="new-branch-name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="new-branch-address">
-                {OWNER_MESSAGES.BRANCH_ADDRESS}
-              </FieldLabel>
-              <Input
-                id="new-branch-address"
-                type="text"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="new-branch-phone">
-                {OWNER_MESSAGES.BRANCH_PHONE}
-              </FieldLabel>
-              <Input
-                id="new-branch-phone"
-                type="text"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+          <SheetBody>
+            <FieldGroup>
+              <Field data-invalid={Boolean(error)}>
+                <FieldLabel htmlFor="new-branch-name">
+                  {OWNER_MESSAGES.BRANCH_NAME}
+                </FieldLabel>
+                <Input
+                  id="new-branch-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="new-branch-address">
+                  {OWNER_MESSAGES.BRANCH_ADDRESS}
+                </FieldLabel>
+                <Input
+                  id="new-branch-address"
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="new-branch-phone">
+                  {OWNER_MESSAGES.BRANCH_PHONE}
+                </FieldLabel>
+                <Input
+                  id="new-branch-phone"
+                  type="text"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button type="submit" disabled={isPending || !name} className="self-start">
-            {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
-          </Button>
+            <Button type="submit" disabled={isPending || !name} className="self-start">
+              {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
+            </Button>
+          </SheetBody>
         </form>
       </SheetContent>
     </Sheet>

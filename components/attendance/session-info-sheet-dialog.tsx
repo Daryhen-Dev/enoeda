@@ -12,6 +12,7 @@ import type {
 } from "@/lib/domain/classes/actions";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -110,7 +111,7 @@ export function SessionInfoSheetDialog({
           <SheetTitle>{SESSION_INFO_MESSAGES.TITLE}</SheetTitle>
           <SheetDescription>{SESSION_INFO_MESSAGES.DESCRIPTION}</SheetDescription>
         </SheetHeader>
-        <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 pb-6">
+        <SheetBody>
           <dl className="grid gap-3 text-sm">
             <div className="grid gap-1">
               <dt className="font-medium text-foreground">{SESSION_INFO_MESSAGES.DISCIPLINE_LABEL}</dt>
@@ -216,7 +217,7 @@ export function SessionInfoSheetDialog({
               </p>
             )}
           </section>
-        </div>
+        </SheetBody>
       </SheetContent>
     </Sheet>
   );

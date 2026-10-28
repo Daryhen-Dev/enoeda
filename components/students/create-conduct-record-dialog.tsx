@@ -10,6 +10,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -119,123 +120,125 @@ export function CreateConductRecordDialog({
 
         <form
           onSubmit={form.handleSubmit(handleSubmit)}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Controller
-              control={form.control}
-              name="kind"
-              render={({ field, fieldState }) => (
-                <>
-                  <Field data-invalid={Boolean(fieldState.error)}>
-                    <FieldLabel htmlFor={kindId}>
-                      {CONDUCT_MESSAGES.KIND_FIELD_LABEL}
-                    </FieldLabel>
-                    <Select
-                      value={field.value}
-                      onValueChange={(value) => {
-                        field.onChange(value ?? "")
-                        form.clearErrors("amount")
-                      }}
-                    >
-                      <SelectTrigger id={kindId} className="w-full">
-                        <SelectValue
-                          placeholder={CONDUCT_MESSAGES.KIND_PLACEHOLDER}
-                        />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value={CONDUCT_KINDS.FINE}>
-                          {CONDUCT_MESSAGES.KIND_FINE}
-                        </SelectItem>
-                        <SelectItem value={CONDUCT_KINDS.WARNING}>
-                          {CONDUCT_MESSAGES.KIND_WARNING}
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                    {fieldState.error && (
-                      <FieldError>{fieldState.error.message}</FieldError>
-                    )}
-                  </Field>
-
-                  {/* Amount applies to fines only. */}
-                  {field.value === CONDUCT_KINDS.FINE && (
-                    <Field
-                      data-invalid={Boolean(form.formState.errors.amount)}
-                    >
-                      <FieldLabel htmlFor={amountId}>
-                        {CONDUCT_MESSAGES.AMOUNT_FIELD_LABEL}
+          <SheetBody>
+            <FieldGroup>
+              <Controller
+                control={form.control}
+                name="kind"
+                render={({ field, fieldState }) => (
+                  <>
+                    <Field data-invalid={Boolean(fieldState.error)}>
+                      <FieldLabel htmlFor={kindId}>
+                        {CONDUCT_MESSAGES.KIND_FIELD_LABEL}
                       </FieldLabel>
-                      <Input
-                        id={amountId}
-                        type="number"
-                        step="0.01"
-                        min="0.01"
-                        max={MAX_FINE_AMOUNT}
-                        {...form.register("amount")}
-                        placeholder="0.00"
-                        aria-invalid={Boolean(form.formState.errors.amount)}
-                        disabled={isPending}
-                      />
-                      {form.formState.errors.amount && (
-                        <FieldError>
-                          {form.formState.errors.amount.message}
-                        </FieldError>
+                      <Select
+                        value={field.value}
+                        onValueChange={(value) => {
+                          field.onChange(value ?? "")
+                          form.clearErrors("amount")
+                        }}
+                      >
+                        <SelectTrigger id={kindId} className="w-full">
+                          <SelectValue
+                            placeholder={CONDUCT_MESSAGES.KIND_PLACEHOLDER}
+                          />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={CONDUCT_KINDS.FINE}>
+                            {CONDUCT_MESSAGES.KIND_FINE}
+                          </SelectItem>
+                          <SelectItem value={CONDUCT_KINDS.WARNING}>
+                            {CONDUCT_MESSAGES.KIND_WARNING}
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                      {fieldState.error && (
+                        <FieldError>{fieldState.error.message}</FieldError>
                       )}
                     </Field>
-                  )}
-                </>
-              )}
- />
 
-            <Field
-              data-invalid={Boolean(form.formState.errors.reason)}
-            >
-              <FieldLabel htmlFor={reasonId}>
-                {CONDUCT_MESSAGES.REASON_FIELD_LABEL}
-              </FieldLabel>
-              <textarea
-                id={reasonId}
-                className="flex min-h-20 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground"
-                {...form.register("reason")}
-                placeholder={CONDUCT_MESSAGES.REASON_PLACEHOLDER}
-                maxLength={2000}
-                aria-invalid={Boolean(form.formState.errors.reason)}
-                disabled={isPending}
-              />
-              {form.formState.errors.reason && (
-                <FieldError>
-                  {form.formState.errors.reason.message}
-                </FieldError>
-              )}
-            </Field>
+                    {/* Amount applies to fines only. */}
+                    {field.value === CONDUCT_KINDS.FINE && (
+                      <Field
+                        data-invalid={Boolean(form.formState.errors.amount)}
+                      >
+                        <FieldLabel htmlFor={amountId}>
+                          {CONDUCT_MESSAGES.AMOUNT_FIELD_LABEL}
+                        </FieldLabel>
+                        <Input
+                          id={amountId}
+                          type="number"
+                          step="0.01"
+                          min="0.01"
+                          max={MAX_FINE_AMOUNT}
+                          {...form.register("amount")}
+                          placeholder="0.00"
+                          aria-invalid={Boolean(form.formState.errors.amount)}
+                          disabled={isPending}
+                        />
+                        {form.formState.errors.amount && (
+                          <FieldError>
+                            {form.formState.errors.amount.message}
+                          </FieldError>
+                        )}
+                      </Field>
+                    )}
+                  </>
+                )}
+   />
 
-            <Field
-              data-invalid={Boolean(form.formState.errors.incident_date)}
-            >
-              <FieldLabel htmlFor={incidentDateId}>
-                {CONDUCT_MESSAGES.INCIDENT_DATE_FIELD_LABEL}
-              </FieldLabel>
-              <Input
-                id={incidentDateId}
-                type="date"
-                max={todayDateOnly}
-                {...form.register("incident_date")}
-                aria-invalid={Boolean(form.formState.errors.incident_date)}
-                disabled={isPending}
-              />
-              {form.formState.errors.incident_date && (
-                <FieldError>
-                  {form.formState.errors.incident_date.message}
-                </FieldError>
-              )}
-            </Field>
+              <Field
+                data-invalid={Boolean(form.formState.errors.reason)}
+              >
+                <FieldLabel htmlFor={reasonId}>
+                  {CONDUCT_MESSAGES.REASON_FIELD_LABEL}
+                </FieldLabel>
+                <textarea
+                  id={reasonId}
+                  className="flex min-h-20 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground"
+                  {...form.register("reason")}
+                  placeholder={CONDUCT_MESSAGES.REASON_PLACEHOLDER}
+                  maxLength={2000}
+                  aria-invalid={Boolean(form.formState.errors.reason)}
+                  disabled={isPending}
+                />
+                {form.formState.errors.reason && (
+                  <FieldError>
+                    {form.formState.errors.reason.message}
+                  </FieldError>
+                )}
+              </Field>
 
-            {submitError && <FieldError>{submitError}</FieldError>}
-          </FieldGroup>
+              <Field
+                data-invalid={Boolean(form.formState.errors.incident_date)}
+              >
+                <FieldLabel htmlFor={incidentDateId}>
+                  {CONDUCT_MESSAGES.INCIDENT_DATE_FIELD_LABEL}
+                </FieldLabel>
+                <Input
+                  id={incidentDateId}
+                  type="date"
+                  max={todayDateOnly}
+                  {...form.register("incident_date")}
+                  aria-invalid={Boolean(form.formState.errors.incident_date)}
+                  disabled={isPending}
+                />
+                {form.formState.errors.incident_date && (
+                  <FieldError>
+                    {form.formState.errors.incident_date.message}
+                  </FieldError>
+                )}
+              </Field>
 
-          <Button type="submit" disabled={isPending} className="self-start">
-            {isPending ? CONDUCT_MESSAGES.SAVING : COMMON_MESSAGES.CREATE}
-          </Button>
+              {submitError && <FieldError>{submitError}</FieldError>}
+            </FieldGroup>
+
+            <Button type="submit" disabled={isPending} className="self-start">
+              {isPending ? CONDUCT_MESSAGES.SAVING : COMMON_MESSAGES.CREATE}
+            </Button>
+          </SheetBody>
         </form>
       </SheetContent>
     </Sheet>

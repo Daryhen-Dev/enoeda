@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -142,70 +143,72 @@ export function BranchDetail({ branch, open, onOpenChange }: BranchDetailProps) 
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="branch-name">
-                {OWNER_MESSAGES.BRANCH_NAME}
-              </FieldLabel>
-              <Input
-                id="branch-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="branch-address">
-                {OWNER_MESSAGES.BRANCH_ADDRESS}
-              </FieldLabel>
-              <Input
-                id="branch-address"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="branch-phone">
-                {OWNER_MESSAGES.BRANCH_PHONE}
-              </FieldLabel>
-              <Input
-                id="branch-phone"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="branch-status">
-                {OWNER_MESSAGES.BRANCH_STATUS}
-              </FieldLabel>
-              <Select
-                value={status}
-                onValueChange={(value: BranchStatusOption | null) => {
-                  if (value !== null) setStatus(value)
-                }}
-                disabled={isPending}
-              >
-                <SelectTrigger id="branch-status" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={BRANCH_STATUS_OPTIONS.ACTIVE}>
-                    {OWNER_MESSAGES.STATUS_ACTIVE}
-                  </SelectItem>
-                  <SelectItem value={BRANCH_STATUS_OPTIONS.INACTIVE}>
-                    {OWNER_MESSAGES.STATUS_INACTIVE}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="branch-name">
+                  {OWNER_MESSAGES.BRANCH_NAME}
+                </FieldLabel>
+                <Input
+                  id="branch-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="branch-address">
+                  {OWNER_MESSAGES.BRANCH_ADDRESS}
+                </FieldLabel>
+                <Input
+                  id="branch-address"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="branch-phone">
+                  {OWNER_MESSAGES.BRANCH_PHONE}
+                </FieldLabel>
+                <Input
+                  id="branch-phone"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="branch-status">
+                  {OWNER_MESSAGES.BRANCH_STATUS}
+                </FieldLabel>
+                <Select
+                  value={status}
+                  onValueChange={(value: BranchStatusOption | null) => {
+                    if (value !== null) setStatus(value)
+                  }}
+                  disabled={isPending}
+                >
+                  <SelectTrigger id="branch-status" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={BRANCH_STATUS_OPTIONS.ACTIVE}>
+                      {OWNER_MESSAGES.STATUS_ACTIVE}
+                    </SelectItem>
+                    <SelectItem value={BRANCH_STATUS_OPTIONS.INACTIVE}>
+                      {OWNER_MESSAGES.STATUS_INACTIVE}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button type="submit" disabled={isPending} className="self-start">
-            {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.SAVE}
-          </Button>
+            <Button type="submit" disabled={isPending} className="self-start">
+              {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.SAVE}
+            </Button>
+          </SheetBody>
         </form>
 
         <AlertDialog

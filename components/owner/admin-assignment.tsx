@@ -22,7 +22,7 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { CreatedAccountDialog } from "@/components/owner/created-account-dialog"
 import { createBranchAdmin, revokeBranchRole, assignAdminToExistingAccount } from "@/lib/domain/roles/actions"
@@ -105,14 +105,14 @@ function AssignAdminDialog({ branchId }: { branchId: string }) {
   return <><Sheet open={open} onOpenChange={(nextOpen) => { setOpen(nextOpen); if (!nextOpen) resetForm() }}>
     <SheetTrigger render={<Button variant="default" size="default" />}><PlusIcon data-icon="inline-start" />{OWNER_MESSAGES.ASSIGN_ADMIN}</SheetTrigger>
     <SheetContent side="right" size="content"><SheetHeader><SheetTitle>{OWNER_MESSAGES.ASSIGN_ADMIN_TITLE}</SheetTitle><SheetDescription>{OWNER_MESSAGES.ASSIGN_ADMIN_DESCRIPTION}</SheetDescription></SheetHeader>
-      <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"><FieldGroup>
-        <Field><FieldLabel htmlFor="admin-first-name">{ROLE_CREATION_MESSAGES.FIRST_NAME_LABEL}</FieldLabel><Input id="admin-first-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} required /></Field>
-        <Field><FieldLabel htmlFor="admin-surname">{ROLE_CREATION_MESSAGES.SURNAME_LABEL}</FieldLabel><Input id="admin-surname" value={surname} onChange={(event) => setSurname(event.target.value)} required /></Field>
-        <Field><FieldLabel htmlFor="admin-phone">{ROLE_CREATION_MESSAGES.PHONE_LABEL}</FieldLabel><Input id="admin-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} /></Field>
-        <Field><FieldLabel htmlFor="admin-date-of-birth">{ROLE_CREATION_MESSAGES.DATE_OF_BIRTH_LABEL}</FieldLabel><Input id="admin-date-of-birth" type="date" value={dateOfBirth} onChange={(event) => setDateOfBirth(event.target.value)} required /></Field>
-        <Field data-invalid={Boolean(error)}><FieldLabel htmlFor="admin-email">{ROLE_CREATION_MESSAGES.EMAIL_LABEL}</FieldLabel><Input id="admin-email" type="email" placeholder={ROLE_CREATION_MESSAGES.EMAIL_PLACEHOLDER} value={email} onChange={(event) => setEmail(event.target.value)} aria-describedby={error ? "assign-admin-error" : undefined} aria-invalid={Boolean(error)} required /></Field>
-        {error ? <FieldError id="assign-admin-error">{error}</FieldError> : null}
-      </FieldGroup><Button type="submit" disabled={isPending || !email || !firstName || !surname || !dateOfBirth} className="self-start">{isPending ? ROLE_CREATION_MESSAGES.CREATING_ACCOUNT : ROLE_CREATION_MESSAGES.CREATE_ACCOUNT_ACTION}</Button></form>
+      <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col"><SheetBody><FieldGroup>
+          <Field><FieldLabel htmlFor="admin-first-name">{ROLE_CREATION_MESSAGES.FIRST_NAME_LABEL}</FieldLabel><Input id="admin-first-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} required /></Field>
+          <Field><FieldLabel htmlFor="admin-surname">{ROLE_CREATION_MESSAGES.SURNAME_LABEL}</FieldLabel><Input id="admin-surname" value={surname} onChange={(event) => setSurname(event.target.value)} required /></Field>
+          <Field><FieldLabel htmlFor="admin-phone">{ROLE_CREATION_MESSAGES.PHONE_LABEL}</FieldLabel><Input id="admin-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} /></Field>
+          <Field><FieldLabel htmlFor="admin-date-of-birth">{ROLE_CREATION_MESSAGES.DATE_OF_BIRTH_LABEL}</FieldLabel><Input id="admin-date-of-birth" type="date" value={dateOfBirth} onChange={(event) => setDateOfBirth(event.target.value)} required /></Field>
+          <Field data-invalid={Boolean(error)}><FieldLabel htmlFor="admin-email">{ROLE_CREATION_MESSAGES.EMAIL_LABEL}</FieldLabel><Input id="admin-email" type="email" placeholder={ROLE_CREATION_MESSAGES.EMAIL_PLACEHOLDER} value={email} onChange={(event) => setEmail(event.target.value)} aria-describedby={error ? "assign-admin-error" : undefined} aria-invalid={Boolean(error)} required /></Field>
+          {error ? <FieldError id="assign-admin-error">{error}</FieldError> : null}
+      </FieldGroup><Button type="submit" disabled={isPending || !email || !firstName || !surname || !dateOfBirth} className="self-start">{isPending ? ROLE_CREATION_MESSAGES.CREATING_ACCOUNT : ROLE_CREATION_MESSAGES.CREATE_ACCOUNT_ACTION}</Button></SheetBody></form>
     </SheetContent></Sheet>
     <CreatedAccountDialog credentials={createdResult} onClose={() => { setCreatedResult(null); router.refresh() }} />
   </>
@@ -144,10 +144,10 @@ function AssignExistingAdminDialog({ branchId }: { branchId: string }) {
   return <Sheet open={open} onOpenChange={(nextOpen) => { setOpen(nextOpen); if (!nextOpen) resetForm() }}>
     <SheetTrigger render={<Button variant="outline" size="default" />}>{OWNER_MESSAGES.ASSIGN_EXISTING_ADMIN}</SheetTrigger>
     <SheetContent side="right" size="content"><SheetHeader><SheetTitle>{OWNER_MESSAGES.ASSIGN_EXISTING_ADMIN_TITLE}</SheetTitle><SheetDescription>{OWNER_MESSAGES.ASSIGN_EXISTING_ADMIN_DESCRIPTION}</SheetDescription></SheetHeader>
-      <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"><FieldGroup>
-        <Field data-invalid={Boolean(error)}><FieldLabel htmlFor="assign-existing-admin-email">{ROLE_CREATION_MESSAGES.EMAIL_LABEL}</FieldLabel><Input id="assign-existing-admin-email" type="email" placeholder={ROLE_CREATION_MESSAGES.EMAIL_PLACEHOLDER} value={email} onChange={(event) => setEmail(event.target.value)} aria-describedby={error ? "assign-existing-admin-error" : undefined} aria-invalid={Boolean(error)} required /></Field>
-        {error ? <FieldError id="assign-existing-admin-error">{error}</FieldError> : null}
-      </FieldGroup><Button type="submit" disabled={isPending || !email} className="self-start">{isPending ? COMMON_MESSAGES.LOADING : OWNER_MESSAGES.ASSIGN_EXISTING_ADMIN_ACTION}</Button></form>
+      <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col"><SheetBody><FieldGroup>
+          <Field data-invalid={Boolean(error)}><FieldLabel htmlFor="assign-existing-admin-email">{ROLE_CREATION_MESSAGES.EMAIL_LABEL}</FieldLabel><Input id="assign-existing-admin-email" type="email" placeholder={ROLE_CREATION_MESSAGES.EMAIL_PLACEHOLDER} value={email} onChange={(event) => setEmail(event.target.value)} aria-describedby={error ? "assign-existing-admin-error" : undefined} aria-invalid={Boolean(error)} required /></Field>
+          {error ? <FieldError id="assign-existing-admin-error">{error}</FieldError> : null}
+      </FieldGroup><Button type="submit" disabled={isPending || !email} className="self-start">{isPending ? COMMON_MESSAGES.LOADING : OWNER_MESSAGES.ASSIGN_EXISTING_ADMIN_ACTION}</Button></SheetBody></form>
     </SheetContent></Sheet>
 }
 

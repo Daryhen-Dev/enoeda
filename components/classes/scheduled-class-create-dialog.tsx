@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -190,7 +191,7 @@ export function ScheduledClassCreateDialog({
         </SheetHeader>
 
         {createdSeriesId ? (
-          <div className="flex flex-1 flex-col gap-4 px-4">
+          <SheetBody>
             <p className="text-sm">{CLASS_MESSAGES.MONTHLY_GROUP_CREATED}</p>
             <p className="text-sm text-muted-foreground">
               {CLASS_MESSAGES.MONTHLY_GROUP_CREATED_DESCRIPTION}
@@ -206,154 +207,156 @@ export function ScheduledClassCreateDialog({
             <Button variant="outline" onClick={() => setOpen(false)}>
               {COMMON_MESSAGES.CANCEL}
             </Button>
-          </div>
+          </SheetBody>
         ) : (
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field data-invalid={nameError ? true : undefined}>
-              <FieldLabel htmlFor="class-series-name">
-                {CLASS_MESSAGES.SERIES_NAME_LABEL}
-              </FieldLabel>
-              <Input
-                id="class-series-name"
-                type="text"
-                value={seriesName}
-                onChange={(e) => {
-                  setSeriesName(e.target.value);
-                  if (nameError) setNameError(validateSeriesName(e.target.value));
-                }}
-                maxLength={SERIES_NAME_MAX_LENGTH}
-                placeholder={CLASS_MESSAGES.SERIES_NAME_PLACEHOLDER}
-                aria-invalid={nameError ? true : undefined}
-                disabled={isPending}
-                required
-              />
-              {nameError && <FieldError>{nameError}</FieldError>}
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="class-discipline">
-                {CLASS_MESSAGES.DISCIPLINE_LABEL}
-              </FieldLabel>
-              <Select
-                value={disciplineId}
-                onValueChange={(value) => {
-                  if (value) setDisciplineId(value);
-                }}
-                items={disciplines.map((d) => ({ value: d.id, label: d.name }))}
-              >
-                <SelectTrigger id="class-discipline" className="w-full">
-                  <SelectValue placeholder={CLASS_MESSAGES.DISCIPLINE_PLACEHOLDER} />
-                </SelectTrigger>
-                <SelectContent>
-                  {disciplines.map((d) => (
-                    <SelectItem key={d.id} value={d.id}>
-                      {d.name}
-                    </SelectItem>
+          <SheetBody>
+            <FieldGroup>
+              <Field data-invalid={nameError ? true : undefined}>
+                <FieldLabel htmlFor="class-series-name">
+                  {CLASS_MESSAGES.SERIES_NAME_LABEL}
+                </FieldLabel>
+                <Input
+                  id="class-series-name"
+                  type="text"
+                  value={seriesName}
+                  onChange={(e) => {
+                    setSeriesName(e.target.value);
+                    if (nameError) setNameError(validateSeriesName(e.target.value));
+                  }}
+                  maxLength={SERIES_NAME_MAX_LENGTH}
+                  placeholder={CLASS_MESSAGES.SERIES_NAME_PLACEHOLDER}
+                  aria-invalid={nameError ? true : undefined}
+                  disabled={isPending}
+                  required
+                />
+                {nameError && <FieldError>{nameError}</FieldError>}
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="class-discipline">
+                  {CLASS_MESSAGES.DISCIPLINE_LABEL}
+                </FieldLabel>
+                <Select
+                  value={disciplineId}
+                  onValueChange={(value) => {
+                    if (value) setDisciplineId(value);
+                  }}
+                  items={disciplines.map((d) => ({ value: d.id, label: d.name }))}
+                >
+                  <SelectTrigger id="class-discipline" className="w-full">
+                    <SelectValue placeholder={CLASS_MESSAGES.DISCIPLINE_PLACEHOLDER} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {disciplines.map((d) => (
+                      <SelectItem key={d.id} value={d.id}>
+                        {d.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="class-month">
+                  {CLASS_MESSAGES.MONTH_LABEL}
+                </FieldLabel>
+                <Select
+                  value={periodMonth}
+                  onValueChange={(value) => {
+                    if (value) setPeriodMonth(value);
+                  }}
+                  items={monthOptions.map((m) => ({ value: m.value, label: m.label }))}
+                >
+                  <SelectTrigger id="class-month" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {monthOptions.map((m) => (
+                      <SelectItem key={m.value} value={m.value}>
+                        {m.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel>{CLASS_MESSAGES.DAYS_LABEL}</FieldLabel>
+                <div
+                  className="flex flex-col gap-2"
+                  role="group"
+                  aria-label={CLASS_MESSAGES.DAYS_LABEL}
+                >
+                  {WEEKDAYS.map((d) => (
+                    <label
+                      key={d.value}
+                      className="flex items-center gap-2 text-sm"
+                    >
+                      <Checkbox
+                        checked={daysOfWeek.includes(d.value)}
+                        onCheckedChange={(checked) => toggleDay(d.value, Boolean(checked))}
+                        disabled={isPending}
+                      />
+                      {d.label}
+                    </label>
                   ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="class-month">
-                {CLASS_MESSAGES.MONTH_LABEL}
-              </FieldLabel>
-              <Select
-                value={periodMonth}
-                onValueChange={(value) => {
-                  if (value) setPeriodMonth(value);
-                }}
-                items={monthOptions.map((m) => ({ value: m.value, label: m.label }))}
-              >
-                <SelectTrigger id="class-month" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {monthOptions.map((m) => (
-                    <SelectItem key={m.value} value={m.value}>
-                      {m.label}
+                </div>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="class-time">
+                  {CLASS_MESSAGES.START_TIME_LABEL}
+                </FieldLabel>
+                <Input
+                  id="class-time"
+                  type="time"
+                  value={startTime}
+                  onChange={(e) => setStartTime(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="class-teacher">
+                  {CLASS_MESSAGES.TEACHER_LABEL}
+                </FieldLabel>
+                <Select
+                  value={teacherId}
+                  onValueChange={(value) => {
+                    if (value) setTeacherId(value);
+                  }}
+                  items={[
+                    { value: NO_TEACHER_VALUE, label: CLASS_MESSAGES.NO_TEACHER_OPTION },
+                    ...teachers.map((t) => ({ value: t.id, label: t.name })),
+                  ]}
+                >
+                  <SelectTrigger id="class-teacher" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={NO_TEACHER_VALUE}>
+                      {CLASS_MESSAGES.NO_TEACHER_OPTION}
                     </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field>
-              <FieldLabel>{CLASS_MESSAGES.DAYS_LABEL}</FieldLabel>
-              <div
-                className="flex flex-col gap-2"
-                role="group"
-                aria-label={CLASS_MESSAGES.DAYS_LABEL}
-              >
-                {WEEKDAYS.map((d) => (
-                  <label
-                    key={d.value}
-                    className="flex items-center gap-2 text-sm"
-                  >
-                    <Checkbox
-                      checked={daysOfWeek.includes(d.value)}
-                      onCheckedChange={(checked) => toggleDay(d.value, Boolean(checked))}
-                      disabled={isPending}
-                    />
-                    {d.label}
-                  </label>
-                ))}
-              </div>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="class-time">
-                {CLASS_MESSAGES.START_TIME_LABEL}
-              </FieldLabel>
-              <Input
-                id="class-time"
-                type="time"
-                value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="class-teacher">
-                {CLASS_MESSAGES.TEACHER_LABEL}
-              </FieldLabel>
-              <Select
-                value={teacherId}
-                onValueChange={(value) => {
-                  if (value) setTeacherId(value);
-                }}
-                items={[
-                  { value: NO_TEACHER_VALUE, label: CLASS_MESSAGES.NO_TEACHER_OPTION },
-                  ...teachers.map((t) => ({ value: t.id, label: t.name })),
-                ]}
-              >
-                <SelectTrigger id="class-teacher" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_TEACHER_VALUE}>
-                    {CLASS_MESSAGES.NO_TEACHER_OPTION}
-                  </SelectItem>
-                  {teachers.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>
-                      {t.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+                    {teachers.map((t) => (
+                      <SelectItem key={t.id} value={t.id}>
+                        {t.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button
-            type="submit"
-            disabled={
-              isPending || !disciplineId || !seriesName.trim() || daysOfWeek.length === 0
-            }
-            className="self-start"
-          >
-            {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
-          </Button>
+            <Button
+              type="submit"
+              disabled={
+                isPending || !disciplineId || !seriesName.trim() || daysOfWeek.length === 0
+              }
+              className="self-start"
+            >
+              {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
+            </Button>
+          </SheetBody>
         </form>
         )}
       </SheetContent>

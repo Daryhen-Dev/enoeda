@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -122,76 +123,78 @@ export function CreateNoteDialog({
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field>
-              <FieldLabel>{NOTES_MESSAGES.CATEGORY_LABEL}</FieldLabel>
-              <Select value={category} onValueChange={(v) => setCategory(v ?? "")}>
-                <SelectTrigger className="w-full">
-                  <SelectValue
-                    placeholder={NOTES_MESSAGES.CATEGORY_PLACEHOLDER}
-                  />
-                </SelectTrigger>
-                <SelectContent>
-                  {NOTE_CATEGORIES.map((cat) => (
-                    <SelectItem key={cat} value={cat}>
-                      {CATEGORY_LABELS[cat]}
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel>{NOTES_MESSAGES.CATEGORY_LABEL}</FieldLabel>
+                <Select value={category} onValueChange={(v) => setCategory(v ?? "")}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue
+                      placeholder={NOTES_MESSAGES.CATEGORY_PLACEHOLDER}
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {NOTE_CATEGORIES.map((cat) => (
+                      <SelectItem key={cat} value={cat}>
+                        {CATEGORY_LABELS[cat]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+
+              <Field>
+                <FieldLabel>{NOTES_MESSAGES.DISCIPLINE_LABEL}</FieldLabel>
+                <Select value={disciplineId} onValueChange={(v) => setDisciplineId(v ?? "")}>
+                  <SelectTrigger className="w-full">
+                    <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
+                      {disciplineId && disciplineId !== NO_DISCIPLINE_VALUE
+                        ? disciplines.find((discipline) => discipline.id === disciplineId)
+                            ?.name ?? NOTES_MESSAGES.DISCIPLINE_PLACEHOLDER
+                        : NOTES_MESSAGES.DISCIPLINE_PLACEHOLDER}
+                    </span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={NO_DISCIPLINE_VALUE}>
+                      {NOTES_MESSAGES.DISCIPLINE_PLACEHOLDER}
                     </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
+                    {disciplines.map((d) => (
+                      <SelectItem key={d.id} value={d.id}>
+                        {d.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
 
-            <Field>
-              <FieldLabel>{NOTES_MESSAGES.DISCIPLINE_LABEL}</FieldLabel>
-              <Select value={disciplineId} onValueChange={(v) => setDisciplineId(v ?? "")}>
-                <SelectTrigger className="w-full">
-                  <span data-slot="select-value" className="min-w-0 flex-1 truncate text-left">
-                    {disciplineId && disciplineId !== NO_DISCIPLINE_VALUE
-                      ? disciplines.find((discipline) => discipline.id === disciplineId)
-                          ?.name ?? NOTES_MESSAGES.DISCIPLINE_PLACEHOLDER
-                      : NOTES_MESSAGES.DISCIPLINE_PLACEHOLDER}
-                  </span>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_DISCIPLINE_VALUE}>
-                    {NOTES_MESSAGES.DISCIPLINE_PLACEHOLDER}
-                  </SelectItem>
-                  {disciplines.map((d) => (
-                    <SelectItem key={d.id} value={d.id}>
-                      {d.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
+              <Field>
+                <FieldLabel htmlFor="note-content">
+                  {NOTES_MESSAGES.CONTENT_LABEL}
+                </FieldLabel>
+                <Input
+                  id="note-content"
+                  type="text"
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
+                  placeholder={NOTES_MESSAGES.CONTENT_PLACEHOLDER}
+                  required
+                  maxLength={2000}
+                />
+              </Field>
 
-            <Field>
-              <FieldLabel htmlFor="note-content">
-                {NOTES_MESSAGES.CONTENT_LABEL}
-              </FieldLabel>
-              <Input
-                id="note-content"
-                type="text"
-                value={content}
-                onChange={(e) => setContent(e.target.value)}
-                placeholder={NOTES_MESSAGES.CONTENT_PLACEHOLDER}
-                required
-                maxLength={2000}
-              />
-            </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
-
-          <Button
-            type="submit"
-            disabled={isPending || !category || !content}
-            className="self-start"
-          >
-            {isPending ? NOTES_MESSAGES.SAVING : COMMON_MESSAGES.CREATE}
-          </Button>
+            <Button
+              type="submit"
+              disabled={isPending || !category || !content}
+              className="self-start"
+            >
+              {isPending ? NOTES_MESSAGES.SAVING : COMMON_MESSAGES.CREATE}
+            </Button>
+          </SheetBody>
         </form>
       </SheetContent>
     </Sheet>

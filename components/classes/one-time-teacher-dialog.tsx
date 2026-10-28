@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -122,7 +123,7 @@ export function OneTimeTeacherDialog({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4">
+        <SheetBody>
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor={`one-time-teacher-${oneTimeClassId}`}>
@@ -163,7 +164,7 @@ export function OneTimeTeacherDialog({
             </Field>
             {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
-        </div>
+        </SheetBody>
 
         <SheetFooter>
           <Button

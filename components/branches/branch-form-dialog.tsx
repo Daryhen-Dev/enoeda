@@ -19,6 +19,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -172,117 +173,119 @@ export function BranchFormDialog({ branch }: BranchFormDialogProps) {
         </SheetHeader>
 
         <form
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
           onSubmit={form.handleSubmit(handleSubmit)}
         >
-          {actionError && (
-            <Alert variant="destructive">
-              <AlertCircleIcon />
-              <AlertTitle>No se pudo guardar la sucursal</AlertTitle>
-              <AlertDescription>{actionError}</AlertDescription>
-            </Alert>
-          )}
+          <SheetBody>
+            {actionError && (
+              <Alert variant="destructive">
+                <AlertCircleIcon />
+                <AlertTitle>No se pudo guardar la sucursal</AlertTitle>
+                <AlertDescription>{actionError}</AlertDescription>
+              </Alert>
+            )}
 
-          <FieldGroup>
-            <Field data-invalid={Boolean(errors.name)}>
-              <FieldLabel htmlFor={nameId}>Nombre</FieldLabel>
-              <Input
-                id={nameId}
-                aria-describedby={errors.name ? `${nameId}-error` : undefined}
-                aria-invalid={Boolean(errors.name)}
-                disabled={isSubmitting}
-                {...form.register("name", {
-                  required: "El nombre de la sucursal es obligatorio",
-                  maxLength: {
-                    value: 100,
-                    message: "El nombre de la sucursal debe tener máximo 100 caracteres",
-                  },
-                })}
-              />
-              <FieldError id={`${nameId}-error`} errors={[errors.name]} />
-            </Field>
+            <FieldGroup>
+              <Field data-invalid={Boolean(errors.name)}>
+                <FieldLabel htmlFor={nameId}>Nombre</FieldLabel>
+                <Input
+                  id={nameId}
+                  aria-describedby={errors.name ? `${nameId}-error` : undefined}
+                  aria-invalid={Boolean(errors.name)}
+                  disabled={isSubmitting}
+                  {...form.register("name", {
+                    required: "El nombre de la sucursal es obligatorio",
+                    maxLength: {
+                      value: 100,
+                      message: "El nombre de la sucursal debe tener máximo 100 caracteres",
+                    },
+                  })}
+                />
+                <FieldError id={`${nameId}-error`} errors={[errors.name]} />
+              </Field>
 
-            <Field data-invalid={Boolean(errors.address)}>
-              <FieldLabel htmlFor={addressId}>Dirección</FieldLabel>
-              <Input
-                id={addressId}
-                aria-describedby={
-                  errors.address ? `${addressId}-error` : undefined
-                }
-                aria-invalid={Boolean(errors.address)}
-                disabled={isSubmitting}
-                {...form.register("address", {
-                  maxLength: {
-                    value: 255,
-                    message: "La dirección debe tener máximo 255 caracteres",
-                  },
-                })}
-              />
-              <FieldError
-                id={`${addressId}-error`}
-                errors={[errors.address]}
-              />
-            </Field>
+              <Field data-invalid={Boolean(errors.address)}>
+                <FieldLabel htmlFor={addressId}>Dirección</FieldLabel>
+                <Input
+                  id={addressId}
+                  aria-describedby={
+                    errors.address ? `${addressId}-error` : undefined
+                  }
+                  aria-invalid={Boolean(errors.address)}
+                  disabled={isSubmitting}
+                  {...form.register("address", {
+                    maxLength: {
+                      value: 255,
+                      message: "La dirección debe tener máximo 255 caracteres",
+                    },
+                  })}
+                />
+                <FieldError
+                  id={`${addressId}-error`}
+                  errors={[errors.address]}
+                />
+              </Field>
 
-            <Field data-invalid={Boolean(errors.phone)}>
-              <FieldLabel htmlFor={phoneId}>Teléfono</FieldLabel>
-              <Input
-                id={phoneId}
-                aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
-                aria-invalid={Boolean(errors.phone)}
-                disabled={isSubmitting}
-                {...form.register("phone", {
-                  maxLength: {
-                    value: 30,
-                    message: "El teléfono debe tener máximo 30 caracteres",
-                  },
-                })}
-              />
-              <FieldError id={`${phoneId}-error`} errors={[errors.phone]} />
-            </Field>
+              <Field data-invalid={Boolean(errors.phone)}>
+                <FieldLabel htmlFor={phoneId}>Teléfono</FieldLabel>
+                <Input
+                  id={phoneId}
+                  aria-describedby={errors.phone ? `${phoneId}-error` : undefined}
+                  aria-invalid={Boolean(errors.phone)}
+                  disabled={isSubmitting}
+                  {...form.register("phone", {
+                    maxLength: {
+                      value: 30,
+                      message: "El teléfono debe tener máximo 30 caracteres",
+                    },
+                  })}
+                />
+                <FieldError id={`${phoneId}-error`} errors={[errors.phone]} />
+              </Field>
 
-            <Controller
-              control={form.control}
-              name="time_zone"
-              rules={{ required: "La zona horaria es obligatoria" }}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={Boolean(fieldState.error)}>
-                  <FieldLabel htmlFor={timeZoneId}>Zona horaria</FieldLabel>
-                  <Select
-                    value={field.value}
-                    onValueChange={(value) => {
-                      if (value) {
-                        field.onChange(value)
-                      }
-                    }}
-                    disabled={isSubmitting}
-                  >
-                    <SelectTrigger
-                      id={timeZoneId}
-                      className="w-full"
-                      aria-describedby={
-                        fieldState.error ? `${timeZoneId}-error` : undefined
-                      }
-                      aria-invalid={Boolean(fieldState.error)}
+              <Controller
+                control={form.control}
+                name="time_zone"
+                rules={{ required: "La zona horaria es obligatoria" }}
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={Boolean(fieldState.error)}>
+                    <FieldLabel htmlFor={timeZoneId}>Zona horaria</FieldLabel>
+                    <Select
+                      value={field.value}
+                      onValueChange={(value) => {
+                        if (value) {
+                          field.onChange(value)
+                        }
+                      }}
+                      disabled={isSubmitting}
                     >
-                      <SelectValue placeholder="Seleccione una zona horaria" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {TIME_ZONE_OPTIONS.map((timeZone) => (
-                        <SelectItem key={timeZone.value} value={timeZone.value}>
-                          {timeZone.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FieldError
-                    id={`${timeZoneId}-error`}
-                    errors={[fieldState.error]}
-                  />
-                </Field>
-              )}
-            />
-          </FieldGroup>
+                      <SelectTrigger
+                        id={timeZoneId}
+                        className="w-full"
+                        aria-describedby={
+                          fieldState.error ? `${timeZoneId}-error` : undefined
+                        }
+                        aria-invalid={Boolean(fieldState.error)}
+                      >
+                        <SelectValue placeholder="Seleccione una zona horaria" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {TIME_ZONE_OPTIONS.map((timeZone) => (
+                          <SelectItem key={timeZone.value} value={timeZone.value}>
+                            {timeZone.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FieldError
+                      id={`${timeZoneId}-error`}
+                      errors={[fieldState.error]}
+                    />
+                  </Field>
+                )}
+              />
+            </FieldGroup>
+          </SheetBody>
 
           <SheetFooter>
             <SheetClose
