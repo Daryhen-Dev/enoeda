@@ -136,6 +136,11 @@ describe("hasRequiredRole", () => {
 });
 
 describe("configuration", () => {
+  it("PUBLIC_PATHS exposes the promotions page without a session", () => {
+    expect(PUBLIC_PATHS).toContain("/promociones");
+    expect(isPublicPath("/promociones")).toBe(true);
+  });
+
   it("PUBLIC_PATHS includes root and authentication paths", () => {
     expect(PUBLIC_PATHS).toContain("/");
     expect(PUBLIC_PATHS).toContain("/login");

@@ -10,6 +10,7 @@ describe("MARKETING_NAVIGATION", () => {
       "/legado",
       "/karate",
       "/kickboxing",
+      "/promociones",
       "/#maestros",
       "/#sedes",
     ])
@@ -22,6 +23,7 @@ describe("MARKETING_NAVIGATION", () => {
       "El legado",
       "Karate",
       "Kickboxing",
+      "Promociones",
       "Maestros",
       "Sedes",
     ])

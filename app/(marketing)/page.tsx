@@ -6,6 +6,7 @@ import { MarketingHistory } from "@/components/marketing/home/sections/history"
 import { MarketingLocations } from "@/components/marketing/home/sections/locations"
 import { MarketingMasters } from "@/components/marketing/home/sections/masters"
 import { MarketingPaths } from "@/components/marketing/home/sections/paths"
+import { MarketingPromo } from "@/components/marketing/home/sections/promo"
 
 export const metadata: Metadata = {
   title: "ENOEDA Dojo | Karate y Kickboxing",
@@ -18,6 +19,7 @@ export default function Home() {
     <main>
       <MarketingHero />
       <MarketingPaths />
+      <MarketingPromo />
       <MarketingDojoStories />
       <MarketingHistory />
       <MarketingMasters />

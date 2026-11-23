@@ -17,3 +17,11 @@ export const MARKETING_WHATSAPP_URL = getMarketingWhatsAppUrl(
 export const MARKETING_WHATSAPP_KARATE_URL = getMarketingWhatsAppUrl(
   "Hola, quiero conocer las clases de Karate de ENOEDA Dojo."
 )
+
+export const MARKETING_WHATSAPP_PROMOCIONES_URL = getMarketingWhatsAppUrl(
+  "Hola, quiero aprovechar la promoción de ENOEDA Dojo: pagando un mes recibo el segundo gratis."
+)
+
+/** Shareable flyer of the running promotion (printed/social artwork). */
+export const MARKETING_PROMOCION_FLYER_PATH =
+  "/media/promociones/segundo-mes-gratis.jpg"
