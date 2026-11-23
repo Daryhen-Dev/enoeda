@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -157,91 +158,93 @@ export function GrantRoleDialog({ branchId }: AssignTeacherDialogProps) {
 
           <form
             onSubmit={handleSubmit}
-            className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+            className="flex min-h-0 flex-1 flex-col"
           >
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="teacher-first-name">
-                  {ROLE_CREATION_MESSAGES.FIRST_NAME_LABEL}
-                </FieldLabel>
-                <Input
-                  id="teacher-first-name"
-                  type="text"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  required
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="teacher-surname">
-                  {ROLE_CREATION_MESSAGES.SURNAME_LABEL}
-                </FieldLabel>
-                <Input
-                  id="teacher-surname"
-                  type="text"
-                  value={surname}
-                  onChange={(e) => setSurname(e.target.value)}
-                  required
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="teacher-phone">
-                  {ROLE_CREATION_MESSAGES.PHONE_LABEL}
-                </FieldLabel>
-                <Input
-                  id="teacher-phone"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="teacher-date-of-birth">
-                  {ROLE_CREATION_MESSAGES.DATE_OF_BIRTH_LABEL}
-                </FieldLabel>
-                <Input
-                  id="teacher-date-of-birth"
-                  type="date"
-                  value={dateOfBirth}
-                  onChange={(e) => setDateOfBirth(e.target.value)}
-                  required
-                />
-              </Field>
-              <Field data-invalid={Boolean(error)}>
-                <FieldLabel htmlFor="teacher-email">
-                  {ROLE_CREATION_MESSAGES.EMAIL_LABEL}
-                </FieldLabel>
-                <Input
-                  id="teacher-email"
-                  type="email"
-                  placeholder={ROLE_CREATION_MESSAGES.EMAIL_PLACEHOLDER}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  aria-describedby={error ? "assign-teacher-error" : undefined}
-                  aria-invalid={Boolean(error)}
-                  required
-                />
-              </Field>
-              {error && (
-                <FieldError id="assign-teacher-error">{error}</FieldError>
-              )}
-            </FieldGroup>
+            <SheetBody>
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="teacher-first-name">
+                    {ROLE_CREATION_MESSAGES.FIRST_NAME_LABEL}
+                  </FieldLabel>
+                  <Input
+                    id="teacher-first-name"
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    required
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="teacher-surname">
+                    {ROLE_CREATION_MESSAGES.SURNAME_LABEL}
+                  </FieldLabel>
+                  <Input
+                    id="teacher-surname"
+                    type="text"
+                    value={surname}
+                    onChange={(e) => setSurname(e.target.value)}
+                    required
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="teacher-phone">
+                    {ROLE_CREATION_MESSAGES.PHONE_LABEL}
+                  </FieldLabel>
+                  <Input
+                    id="teacher-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="teacher-date-of-birth">
+                    {ROLE_CREATION_MESSAGES.DATE_OF_BIRTH_LABEL}
+                  </FieldLabel>
+                  <Input
+                    id="teacher-date-of-birth"
+                    type="date"
+                    value={dateOfBirth}
+                    onChange={(e) => setDateOfBirth(e.target.value)}
+                    required
+                  />
+                </Field>
+                <Field data-invalid={Boolean(error)}>
+                  <FieldLabel htmlFor="teacher-email">
+                    {ROLE_CREATION_MESSAGES.EMAIL_LABEL}
+                  </FieldLabel>
+                  <Input
+                    id="teacher-email"
+                    type="email"
+                    placeholder={ROLE_CREATION_MESSAGES.EMAIL_PLACEHOLDER}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    aria-describedby={error ? "assign-teacher-error" : undefined}
+                    aria-invalid={Boolean(error)}
+                    required
+                  />
+                </Field>
+                {error && (
+                  <FieldError id="assign-teacher-error">{error}</FieldError>
+                )}
+              </FieldGroup>
 
-            <Button
-              type="submit"
-              disabled={
-                isPending || !email || !firstName || !surname || !dateOfBirth
-              }
-              className="self-start"
-            >
-              {isPending
-                ? mode === "existing"
-                  ? TEACHER_MANAGEMENT_MESSAGES.ASSIGNING
-                  : ROLE_CREATION_MESSAGES.CREATING_ACCOUNT
-                : mode === "existing"
-                  ? TEACHER_MANAGEMENT_MESSAGES.EXISTING_MODE_SUBMIT
-                  : ROLE_CREATION_MESSAGES.CREATE_ACCOUNT_ACTION}
-            </Button>
+              <Button
+                type="submit"
+                disabled={
+                  isPending || !email || !firstName || !surname || !dateOfBirth
+                }
+                className="self-start"
+              >
+                {isPending
+                  ? mode === "existing"
+                    ? TEACHER_MANAGEMENT_MESSAGES.ASSIGNING
+                    : ROLE_CREATION_MESSAGES.CREATING_ACCOUNT
+                  : mode === "existing"
+                    ? TEACHER_MANAGEMENT_MESSAGES.EXISTING_MODE_SUBMIT
+                    : ROLE_CREATION_MESSAGES.CREATE_ACCOUNT_ACTION}
+              </Button>
+            </SheetBody>
           </form>
         </SheetContent>
       </Sheet>

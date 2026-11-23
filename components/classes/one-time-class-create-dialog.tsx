@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -118,7 +119,7 @@ export function OneTimeClassCreateDialog({
         </SheetHeader>
 
         {createdClassId ? (
-          <div className="flex flex-1 flex-col gap-4 px-4">
+          <SheetBody>
             <p className="text-sm">{ONE_TIME_CLASS_MESSAGES.CREATED}</p>
             <p className="text-sm text-muted-foreground">
               {ONE_TIME_CLASS_MESSAGES.CREATED_DESCRIPTION}
@@ -134,99 +135,101 @@ export function OneTimeClassCreateDialog({
             <Button variant="outline" onClick={() => setOpen(false)}>
               {COMMON_MESSAGES.CANCEL}
             </Button>
-          </div>
+          </SheetBody>
         ) : (
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="one-time-discipline">
-                {CLASS_MESSAGES.DISCIPLINE_LABEL}
-              </FieldLabel>
-              <Select
-                value={disciplineId}
-                onValueChange={(value) => {
-                  if (value) setDisciplineId(value);
-                }}
-                items={disciplines.map((d) => ({ value: d.id, label: d.name }))}
-              >
-                <SelectTrigger id="one-time-discipline" className="w-full">
-                  <SelectValue placeholder={CLASS_MESSAGES.DISCIPLINE_PLACEHOLDER} />
-                </SelectTrigger>
-                <SelectContent>
-                  {disciplines.map((d) => (
-                    <SelectItem key={d.id} value={d.id}>
-                      {d.name}
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="one-time-discipline">
+                  {CLASS_MESSAGES.DISCIPLINE_LABEL}
+                </FieldLabel>
+                <Select
+                  value={disciplineId}
+                  onValueChange={(value) => {
+                    if (value) setDisciplineId(value);
+                  }}
+                  items={disciplines.map((d) => ({ value: d.id, label: d.name }))}
+                >
+                  <SelectTrigger id="one-time-discipline" className="w-full">
+                    <SelectValue placeholder={CLASS_MESSAGES.DISCIPLINE_PLACEHOLDER} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {disciplines.map((d) => (
+                      <SelectItem key={d.id} value={d.id}>
+                        {d.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="one-time-date">
+                  {ONE_TIME_CLASS_MESSAGES.DATE_LABEL}
+                </FieldLabel>
+                <Input
+                  id="one-time-date"
+                  type="date"
+                  value={classDate}
+                  onChange={(e) => setClassDate(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="one-time-time">
+                  {CLASS_MESSAGES.START_TIME_LABEL}
+                </FieldLabel>
+                <Input
+                  id="one-time-time"
+                  type="time"
+                  value={startTime}
+                  onChange={(e) => setStartTime(e.target.value)}
+                  required
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="one-time-teacher">
+                  {CLASS_MESSAGES.TEACHER_LABEL}
+                </FieldLabel>
+                <Select
+                  value={teacherId}
+                  onValueChange={(value) => {
+                    if (value) setTeacherId(value);
+                  }}
+                  items={[
+                    { value: NO_TEACHER_VALUE, label: CLASS_MESSAGES.NO_TEACHER_OPTION },
+                    ...teachers.map((t) => ({ value: t.id, label: t.name })),
+                  ]}
+                >
+                  <SelectTrigger id="one-time-teacher" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={NO_TEACHER_VALUE}>
+                      {CLASS_MESSAGES.NO_TEACHER_OPTION}
                     </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="one-time-date">
-                {ONE_TIME_CLASS_MESSAGES.DATE_LABEL}
-              </FieldLabel>
-              <Input
-                id="one-time-date"
-                type="date"
-                value={classDate}
-                onChange={(e) => setClassDate(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="one-time-time">
-                {CLASS_MESSAGES.START_TIME_LABEL}
-              </FieldLabel>
-              <Input
-                id="one-time-time"
-                type="time"
-                value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
-                required
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="one-time-teacher">
-                {CLASS_MESSAGES.TEACHER_LABEL}
-              </FieldLabel>
-              <Select
-                value={teacherId}
-                onValueChange={(value) => {
-                  if (value) setTeacherId(value);
-                }}
-                items={[
-                  { value: NO_TEACHER_VALUE, label: CLASS_MESSAGES.NO_TEACHER_OPTION },
-                  ...teachers.map((t) => ({ value: t.id, label: t.name })),
-                ]}
-              >
-                <SelectTrigger id="one-time-teacher" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={NO_TEACHER_VALUE}>
-                    {CLASS_MESSAGES.NO_TEACHER_OPTION}
-                  </SelectItem>
-                  {teachers.map((t) => (
-                    <SelectItem key={t.id} value={t.id}>
-                      {t.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+                    {teachers.map((t) => (
+                      <SelectItem key={t.id} value={t.id}>
+                        {t.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button
-            type="submit"
-            disabled={isPending || !disciplineId || !classDate}
-            className="self-start"
-          >
-            {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
-          </Button>
+            <Button
+              type="submit"
+              disabled={isPending || !disciplineId || !classDate}
+              className="self-start"
+            >
+              {isPending ? COMMON_MESSAGES.LOADING : COMMON_MESSAGES.CREATE}
+            </Button>
+          </SheetBody>
         </form>
         )}
       </SheetContent>

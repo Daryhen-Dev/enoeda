@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -121,57 +122,59 @@ export function SessionSuspendDialog({
 
         <form
           onSubmit={handleSubmit}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="suspend-category">
-                {SUSPENSION_MESSAGES.CATEGORY_LABEL}
-              </FieldLabel>
-              <Select
-                value={category}
-                onValueChange={(value) => {
-                  if (value) setCategory(value);
-                }}
-              >
-                <SelectTrigger id="suspend-category" className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {CATEGORIES.map((c) => (
-                    <SelectItem key={c.value} value={c.value}>
-                      {c.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </Field>
-            <Field data-invalid={isOtro && !reason}>
-              <FieldLabel htmlFor="suspend-reason">
-                {SUSPENSION_MESSAGES.REASON_LABEL}
-                {isOtro && " *"}
-              </FieldLabel>
-              <textarea
-                id="suspend-reason"
-                className="flex min-h-20 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground"
-                value={reason}
-                onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReason(e.target.value)}
-                required={isOtro}
-                placeholder={
-                  isOtro ? "Ingrese el motivo…" : "Opcional"
-                }
-              />
-            </Field>
-            {error && <FieldError>{error}</FieldError>}
-          </FieldGroup>
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="suspend-category">
+                  {SUSPENSION_MESSAGES.CATEGORY_LABEL}
+                </FieldLabel>
+                <Select
+                  value={category}
+                  onValueChange={(value) => {
+                    if (value) setCategory(value);
+                  }}
+                >
+                  <SelectTrigger id="suspend-category" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CATEGORIES.map((c) => (
+                      <SelectItem key={c.value} value={c.value}>
+                        {c.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field data-invalid={isOtro && !reason}>
+                <FieldLabel htmlFor="suspend-reason">
+                  {SUSPENSION_MESSAGES.REASON_LABEL}
+                  {isOtro && " *"}
+                </FieldLabel>
+                <textarea
+                  id="suspend-reason"
+                  className="flex min-h-20 w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs placeholder:text-muted-foreground"
+                  value={reason}
+                  onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setReason(e.target.value)}
+                  required={isOtro}
+                  placeholder={
+                    isOtro ? "Ingrese el motivo…" : "Opcional"
+                  }
+                />
+              </Field>
+              {error && <FieldError>{error}</FieldError>}
+            </FieldGroup>
 
-          <Button
-            type="submit"
-            disabled={isPending || (isOtro && !reason)}
-            className="self-start"
-          >
-            {isPending ? COMMON_MESSAGES.LOADING : SUSPENSION_MESSAGES.SUSPEND_TITLE}
-          </Button>
+            <Button
+              type="submit"
+              disabled={isPending || (isOtro && !reason)}
+              className="self-start"
+            >
+              {isPending ? COMMON_MESSAGES.LOADING : SUSPENSION_MESSAGES.SUSPEND_TITLE}
+            </Button>
+          </SheetBody>
         </form>
       </SheetContent>
     </Sheet>

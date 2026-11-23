@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -105,7 +106,7 @@ export function TeacherAssignDialog({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-4">
+        <SheetBody>
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="session-teacher">
@@ -134,7 +135,7 @@ export function TeacherAssignDialog({
             </Field>
             {error && <FieldError>{error}</FieldError>}
           </FieldGroup>
-        </div>
+        </SheetBody>
 
         <SheetFooter>
           <Button

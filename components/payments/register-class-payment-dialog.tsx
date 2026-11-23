@@ -11,6 +11,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -122,23 +123,25 @@ export function RegisterClassPaymentDialog({
           </SheetDescription>
         </SheetHeader>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="class-date">
-                {PAYMENT_MESSAGES.CLASS_DATE_LABEL}
-              </FieldLabel>
-              <Input
-                id="class-date"
-                type="date"
-                value={classDate}
-                onChange={(event) => setClassDate(event.target.value)}
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? "class-payment-error" : undefined}
-              />
-            </Field>
-            {error && <FieldError id="class-payment-error">{error}</FieldError>}
-          </FieldGroup>
+        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <SheetBody>
+            <FieldGroup>
+              <Field>
+                <FieldLabel htmlFor="class-date">
+                  {PAYMENT_MESSAGES.CLASS_DATE_LABEL}
+                </FieldLabel>
+                <Input
+                  id="class-date"
+                  type="date"
+                  value={classDate}
+                  onChange={(event) => setClassDate(event.target.value)}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? "class-payment-error" : undefined}
+                />
+              </Field>
+              {error && <FieldError id="class-payment-error">{error}</FieldError>}
+            </FieldGroup>
+          </SheetBody>
 
           <SheetFooter>
             <SheetClose

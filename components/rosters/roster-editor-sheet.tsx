@@ -26,6 +26,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -252,7 +253,7 @@ export function RosterEditorSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4">
+        <SheetBody className="gap-6">
           <section
             aria-label={ROSTER_EDITOR_MESSAGES.ROSTER_HEADING}
             className="flex flex-col gap-2"
@@ -415,7 +416,7 @@ export function RosterEditorSheet({
               </div>
             )}
           </div>
-        </div>
+        </SheetBody>
 
         <AlertDialog
           open={removingStudent !== null}

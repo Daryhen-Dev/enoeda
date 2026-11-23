@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -442,318 +443,322 @@ export function StudentFormDialog({
         </SheetHeader>
 
         {isLoadingStudent ? (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
-            <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
-            {STUDENT_FORM_MESSAGES.LOADING_DETAILS}
-          </p>
+          <SheetBody>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
+              <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
+              {STUDENT_FORM_MESSAGES.LOADING_DETAILS}
+            </p>
+          </SheetBody>
         ) : (
           <form
-            className="flex flex-1 flex-col gap-4 overflow-y-auto px-4"
+            className="flex min-h-0 flex-1 flex-col"
             onSubmit={form.handleSubmit(handleSubmit)}
           >
-            {actionError && (
-              <Alert variant="destructive">
-                <AlertCircleIcon />
-                <AlertTitle>{STUDENT_FORM_MESSAGES.DESTRUCTIVE_ALERT_TITLE}</AlertTitle>
-                <AlertDescription>{actionError}</AlertDescription>
-              </Alert>
-            )}
-
-            <FieldGroup>
-              <Controller
-                control={form.control}
-                name="branch_id"
-                rules={{
-                  validate: (value) =>
-                    isEditing ||
-                    hasActiveBranch(branches, value) ||
-                    STUDENT_FORM_MESSAGES.ACTIVE_BRANCH_REQUIRED,
-                }}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={Boolean(fieldState.error)}>
-                    <FieldLabel htmlFor={branchFieldId}>{PRODUCT_TERMS.BRANCH}</FieldLabel>
-                    {isEditing ? (
-                      <Input
-                        id={branchFieldId}
-                        value={
-                          branches.find(
-                            (branch) =>
-                              branch.id ===
-                              (contextBranchId ?? lockedBranchId ?? field.value)
-                          )?.name ?? STUDENT_FORM_MESSAGES.EDIT_BRANCH_UNAVAILABLE
-                        }
-                        disabled
-                        readOnly
-                      />
-                    ) : lockedBranchId ? (
-                      <Input
-                        id={branchFieldId}
-                        value={branches.find((b) => b.id === lockedBranchId)?.name ?? lockedBranchId}
-                        disabled
-                        readOnly
-                      />
-                    ) : (
-                      <Select
-                        value={field.value}
-                        onValueChange={(value) => {
-                          if (value) {
-                            field.onChange(value)
-                          }
-                        }}
-                        disabled={isPending}
-                      >
-                        <SelectTrigger
-                          id={branchFieldId}
-                          className="w-full"
-                          aria-describedby={fieldState.error ? `${branchFieldId}-error` : undefined}
-                          aria-invalid={Boolean(fieldState.error)}
-                        >
-                          <SelectValue placeholder={STUDENT_FORM_MESSAGES.ACTIVE_BRANCH_PLACEHOLDER} />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {branches.map((branch) => (
-                            <SelectItem key={branch.id} value={branch.id}>
-                              {branch.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    )}
-                    <FieldError id={`${branchFieldId}-error`} errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Field data-invalid={Boolean(errors.first_name)}>
-                <FieldLabel htmlFor={firstNameId}>{STUDENT_FORM_MESSAGES.FIRST_NAME_LABEL}</FieldLabel>
-                <Input
-                  id={firstNameId}
-                  aria-describedby={errors.first_name ? `${firstNameId}-error` : undefined}
-                  aria-invalid={Boolean(errors.first_name)}
-                  disabled={isPending}
-                  {...form.register("first_name", {
-                    required: STUDENT_MESSAGES.FIRST_NAME_REQUIRED,
-                    maxLength: { value: 100, message: STUDENT_MESSAGES.FIRST_NAME_MAX_LENGTH },
-                  })}
-                />
-                <FieldError id={`${firstNameId}-error`} errors={[errors.first_name]} />
-              </Field>
-
-              <Field data-invalid={Boolean(errors.surname)}>
-                <FieldLabel htmlFor={surnameId}>{STUDENT_FORM_MESSAGES.SURNAME_LABEL}</FieldLabel>
-                <Input
-                  id={surnameId}
-                  aria-describedby={errors.surname ? `${surnameId}-error` : undefined}
-                  aria-invalid={Boolean(errors.surname)}
-                  disabled={isPending}
-                  {...form.register("surname", {
-                    required: STUDENT_MESSAGES.SURNAME_REQUIRED,
-                    maxLength: { value: 100, message: STUDENT_MESSAGES.SURNAME_MAX_LENGTH },
-                  })}
-                />
-                <FieldError id={`${surnameId}-error`} errors={[errors.surname]} />
-              </Field>
-
-              {/* Non-blocking duplicate-name warning: creating stays allowed. */}
-              {!isEditing && duplicateMatches.length > 0 && (
-                <Alert aria-live="polite" data-testid="duplicate-name-warning">
-                  <TriangleAlertIcon />
-                  <AlertDescription>
-                    <p>{STUDENT_FORM_MESSAGES.DUPLICATE_NAME_WARNING}</p>
-                    <ul className="mt-1 flex flex-col gap-1">
-                      {duplicateMatches.map((match) => (
-                        <li key={match.id}>
-                          <a
-                            href={`/dashboard/students/${match.id}?branch=${lockedBranchId ?? watchedBranchId}`}
-                            target="_blank"
-                            rel="noopener"
-                          >
-                            {match.first_name} {match.surname}
-                            {" — "}
-                            {match.national_id ?? STUDENT_MISSING_DATA_MESSAGES.NOT_PROVIDED}
-                            {!match.is_active &&
-                              ` (${STUDENT_FORM_MESSAGES.DUPLICATE_NAME_INACTIVE})`}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </AlertDescription>
+            <SheetBody>
+              {actionError && (
+                <Alert variant="destructive">
+                  <AlertCircleIcon />
+                  <AlertTitle>{STUDENT_FORM_MESSAGES.DESTRUCTIVE_ALERT_TITLE}</AlertTitle>
+                  <AlertDescription>{actionError}</AlertDescription>
                 </Alert>
               )}
 
-              <Field data-invalid={Boolean(errors.national_id)}>
-                <FieldLabel htmlFor={nationalId}>{STUDENT_FORM_MESSAGES.NATIONAL_ID_OPTIONAL_LABEL}</FieldLabel>
-                <Input
-                  id={nationalId}
-                  aria-describedby={errors.national_id ? `${nationalId}-error` : `${nationalId}-hint`}
-                  aria-invalid={Boolean(errors.national_id)}
-                  disabled={isPending}
-                  {...form.register("national_id", {
-                    maxLength: { value: 30, message: STUDENT_MESSAGES.NATIONAL_ID_MAX_LENGTH },
-                  })}
-                />
-                <FieldDescription id={`${nationalId}-hint`}>
-                  {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
-                </FieldDescription>
-                <FieldError id={`${nationalId}-error`} errors={[errors.national_id]} />
-              </Field>
-
-              <Field data-invalid={Boolean(errors.email)}>
-                <FieldLabel htmlFor={emailId}>{STUDENT_FORM_MESSAGES.EMAIL_OPTIONAL_LABEL}</FieldLabel>
-                <Input
-                  id={emailId}
-                  type="email"
-                  aria-describedby={errors.email ? `${emailId}-error` : `${emailId}-hint`}
-                  aria-invalid={Boolean(errors.email)}
-                  disabled={isPending}
-                  {...form.register("email", {
-                    pattern: { value: /^\S+@\S+\.\S+$/, message: STUDENT_MESSAGES.INVALID_EMAIL },
-                  })}
-                />
-                <FieldDescription id={`${emailId}-hint`}>
-                  {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
-                </FieldDescription>
-                <FieldError id={`${emailId}-error`} errors={[errors.email]} />
-              </Field>
-
-              <Field data-invalid={Boolean(errors.phone)}>
-                <FieldLabel htmlFor={phoneId}>{STUDENT_FORM_MESSAGES.PHONE_OPTIONAL_LABEL}</FieldLabel>
-                <Input
-                  id={phoneId}
-                  type="tel"
-                  maxLength={30}
-                  aria-describedby={errors.phone ? `${phoneId}-error` : `${phoneId}-hint`}
-                  aria-invalid={Boolean(errors.phone)}
-                  disabled={isPending}
-                  {...form.register("phone", {
-                    maxLength: { value: 30, message: STUDENT_MESSAGES.PHONE_MAX_LENGTH },
-                  })}
-                />
-                <FieldDescription id={`${phoneId}-hint`}>
-                  {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
-                </FieldDescription>
-                <FieldError id={`${phoneId}-error`} errors={[errors.phone]} />
-              </Field>
-
-              <Field data-invalid={Boolean(errors.date_of_birth)}>
-                <FieldLabel htmlFor={dateOfBirthId}>{STUDENT_FORM_MESSAGES.DATE_OF_BIRTH_OPTIONAL_LABEL}</FieldLabel>
-                <Input
-                  id={dateOfBirthId}
-                  type="date"
-                  max={getTodayString()}
-                  aria-describedby={errors.date_of_birth ? `${dateOfBirthId}-error` : `${dateOfBirthId}-hint`}
-                  aria-invalid={Boolean(errors.date_of_birth)}
-                  disabled={isPending}
-                  {...form.register("date_of_birth", {
-                    pattern: { value: /^\d{4}-\d{2}-\d{2}$/, message: STUDENT_FORM_MESSAGES.DATE_OF_BIRTH_INVALID },
-                  })}
-                />
-                <FieldDescription id={`${dateOfBirthId}-hint`}>
-                  {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
-                </FieldDescription>
-                <FieldError id={`${dateOfBirthId}-error`} errors={[errors.date_of_birth]} />
-              </Field>
-
-              {/* Discipline enrollment — create mode only */}
-              {!isEditing && disciplines.length > 0 && (
-                <>
-                  <Controller
-                    control={form.control}
-                    name="discipline_ids"
-                    rules={{
-                      validate: (value) =>
-                        value.length >= 1 || ENROLLMENT_MESSAGES.MIN_ONE_DISCIPLINE,
-                    }}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={Boolean(fieldState.error)}>
-                        <FieldLabel>{ENROLLMENT_MESSAGES.DISCIPLINES_LABEL}</FieldLabel>
-                        <div className="flex flex-col gap-2" role="group" aria-label={ENROLLMENT_MESSAGES.DISCIPLINES_LABEL}>
-                          {disciplines.map((discipline) => {
-                            const isChecked = field.value.includes(discipline.id)
-                            return (
-                              <label
-                                key={discipline.id}
-                                className="flex items-center gap-2 text-sm"
-                              >
-                                <Checkbox
-                                  checked={isChecked}
-                                  onCheckedChange={(checked) => {
-                                    const next = checked
-                                      ? [...field.value, discipline.id]
-                                      : field.value.filter((id) => id !== discipline.id)
-                                    field.onChange(next)
-                                  }}
-                                  disabled={isPending}
-                                />
-                                {discipline.name}
-                              </label>
-                            )
-                          })}
-                        </div>
-                        <FieldError errors={[fieldState.error]} />
-                      </Field>
-                    )}
-                  />
-
-                  <Field data-invalid={Boolean(errors.enrolled_at)}>
-                    <FieldLabel htmlFor={enrolledAtId}>{ENROLLMENT_MESSAGES.ENROLLED_AT_LABEL}</FieldLabel>
-                    <Input
-                      id={enrolledAtId}
-                      type="date"
-                      max={getTodayString()}
-                      aria-describedby={errors.enrolled_at ? `${enrolledAtId}-error` : undefined}
-                      aria-invalid={Boolean(errors.enrolled_at)}
-                      disabled={isPending}
-                      {...form.register("enrolled_at")}
-                    />
-                    <FieldError id={`${enrolledAtId}-error`} errors={[errors.enrolled_at]} />
-                  </Field>
-
-                  <Controller
-                    control={form.control}
-                    name="billing_mode"
-                    render={({ field }) => (
-                      <Field>
-                        <FieldLabel htmlFor={billingModeId}>
-                          {ENROLLMENT_MESSAGES.BILLING_MODE_LABEL}
-                        </FieldLabel>
-                        <div
-                          id={billingModeId}
-                          role="radiogroup"
-                          aria-label={ENROLLMENT_MESSAGES.BILLING_MODE_LABEL}
-                          className="flex flex-col gap-2"
+              <FieldGroup>
+                <Controller
+                  control={form.control}
+                  name="branch_id"
+                  rules={{
+                    validate: (value) =>
+                      isEditing ||
+                      hasActiveBranch(branches, value) ||
+                      STUDENT_FORM_MESSAGES.ACTIVE_BRANCH_REQUIRED,
+                  }}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={Boolean(fieldState.error)}>
+                      <FieldLabel htmlFor={branchFieldId}>{PRODUCT_TERMS.BRANCH}</FieldLabel>
+                      {isEditing ? (
+                        <Input
+                          id={branchFieldId}
+                          value={
+                            branches.find(
+                              (branch) =>
+                                branch.id ===
+                                (contextBranchId ?? lockedBranchId ?? field.value)
+                            )?.name ?? STUDENT_FORM_MESSAGES.EDIT_BRANCH_UNAVAILABLE
+                          }
+                          disabled
+                          readOnly
+                        />
+                      ) : lockedBranchId ? (
+                        <Input
+                          id={branchFieldId}
+                          value={branches.find((b) => b.id === lockedBranchId)?.name ?? lockedBranchId}
+                          disabled
+                          readOnly
+                        />
+                      ) : (
+                        <Select
+                          value={field.value}
+                          onValueChange={(value) => {
+                            if (value) {
+                              field.onChange(value)
+                            }
+                          }}
+                          disabled={isPending}
                         >
-                          <label className="flex items-center gap-2 text-sm">
-                            <input
-                              type="radio"
-                              name={`${billingModeId}-billing-mode`}
-                              value="monthly"
-                              className="accent-primary"
-                              checked={field.value === "monthly"}
-                              onChange={() => field.onChange("monthly")}
-                              disabled={isPending}
-                            />
-                            {ENROLLMENT_MESSAGES.BILLING_MODE_MONTHLY}
-                          </label>
-                          <label className="flex items-center gap-2 text-sm">
-                            <input
-                              type="radio"
-                              name={`${billingModeId}-billing-mode`}
-                              value="per_class"
-                              className="accent-primary"
-                              checked={field.value === "per_class"}
-                              onChange={() => field.onChange("per_class")}
-                              disabled={isPending}
-                            />
-                            {ENROLLMENT_MESSAGES.BILLING_MODE_PER_CLASS}
-                          </label>
-                        </div>
-                      </Field>
-                    )}
+                          <SelectTrigger
+                            id={branchFieldId}
+                            className="w-full"
+                            aria-describedby={fieldState.error ? `${branchFieldId}-error` : undefined}
+                            aria-invalid={Boolean(fieldState.error)}
+                          >
+                            <SelectValue placeholder={STUDENT_FORM_MESSAGES.ACTIVE_BRANCH_PLACEHOLDER} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {branches.map((branch) => (
+                              <SelectItem key={branch.id} value={branch.id}>
+                                {branch.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                      <FieldError id={`${branchFieldId}-error`} errors={[fieldState.error]} />
+                    </Field>
+                  )}
+                />
+
+                <Field data-invalid={Boolean(errors.first_name)}>
+                  <FieldLabel htmlFor={firstNameId}>{STUDENT_FORM_MESSAGES.FIRST_NAME_LABEL}</FieldLabel>
+                  <Input
+                    id={firstNameId}
+                    aria-describedby={errors.first_name ? `${firstNameId}-error` : undefined}
+                    aria-invalid={Boolean(errors.first_name)}
+                    disabled={isPending}
+                    {...form.register("first_name", {
+                      required: STUDENT_MESSAGES.FIRST_NAME_REQUIRED,
+                      maxLength: { value: 100, message: STUDENT_MESSAGES.FIRST_NAME_MAX_LENGTH },
+                    })}
                   />
-                </>
-              )}
-            </FieldGroup>
+                  <FieldError id={`${firstNameId}-error`} errors={[errors.first_name]} />
+                </Field>
+
+                <Field data-invalid={Boolean(errors.surname)}>
+                  <FieldLabel htmlFor={surnameId}>{STUDENT_FORM_MESSAGES.SURNAME_LABEL}</FieldLabel>
+                  <Input
+                    id={surnameId}
+                    aria-describedby={errors.surname ? `${surnameId}-error` : undefined}
+                    aria-invalid={Boolean(errors.surname)}
+                    disabled={isPending}
+                    {...form.register("surname", {
+                      required: STUDENT_MESSAGES.SURNAME_REQUIRED,
+                      maxLength: { value: 100, message: STUDENT_MESSAGES.SURNAME_MAX_LENGTH },
+                    })}
+                  />
+                  <FieldError id={`${surnameId}-error`} errors={[errors.surname]} />
+                </Field>
+
+                {/* Non-blocking duplicate-name warning: creating stays allowed. */}
+                {!isEditing && duplicateMatches.length > 0 && (
+                  <Alert aria-live="polite" data-testid="duplicate-name-warning">
+                    <TriangleAlertIcon />
+                    <AlertDescription>
+                      <p>{STUDENT_FORM_MESSAGES.DUPLICATE_NAME_WARNING}</p>
+                      <ul className="mt-1 flex flex-col gap-1">
+                        {duplicateMatches.map((match) => (
+                          <li key={match.id}>
+                            <a
+                              href={`/dashboard/students/${match.id}?branch=${lockedBranchId ?? watchedBranchId}`}
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              {match.first_name} {match.surname}
+                              {" — "}
+                              {match.national_id ?? STUDENT_MISSING_DATA_MESSAGES.NOT_PROVIDED}
+                              {!match.is_active &&
+                                ` (${STUDENT_FORM_MESSAGES.DUPLICATE_NAME_INACTIVE})`}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </AlertDescription>
+                  </Alert>
+                )}
+
+                <Field data-invalid={Boolean(errors.national_id)}>
+                  <FieldLabel htmlFor={nationalId}>{STUDENT_FORM_MESSAGES.NATIONAL_ID_OPTIONAL_LABEL}</FieldLabel>
+                  <Input
+                    id={nationalId}
+                    aria-describedby={errors.national_id ? `${nationalId}-error` : `${nationalId}-hint`}
+                    aria-invalid={Boolean(errors.national_id)}
+                    disabled={isPending}
+                    {...form.register("national_id", {
+                      maxLength: { value: 30, message: STUDENT_MESSAGES.NATIONAL_ID_MAX_LENGTH },
+                    })}
+                  />
+                  <FieldDescription id={`${nationalId}-hint`}>
+                    {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
+                  </FieldDescription>
+                  <FieldError id={`${nationalId}-error`} errors={[errors.national_id]} />
+                </Field>
+
+                <Field data-invalid={Boolean(errors.email)}>
+                  <FieldLabel htmlFor={emailId}>{STUDENT_FORM_MESSAGES.EMAIL_OPTIONAL_LABEL}</FieldLabel>
+                  <Input
+                    id={emailId}
+                    type="email"
+                    aria-describedby={errors.email ? `${emailId}-error` : `${emailId}-hint`}
+                    aria-invalid={Boolean(errors.email)}
+                    disabled={isPending}
+                    {...form.register("email", {
+                      pattern: { value: /^\S+@\S+\.\S+$/, message: STUDENT_MESSAGES.INVALID_EMAIL },
+                    })}
+                  />
+                  <FieldDescription id={`${emailId}-hint`}>
+                    {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
+                  </FieldDescription>
+                  <FieldError id={`${emailId}-error`} errors={[errors.email]} />
+                </Field>
+
+                <Field data-invalid={Boolean(errors.phone)}>
+                  <FieldLabel htmlFor={phoneId}>{STUDENT_FORM_MESSAGES.PHONE_OPTIONAL_LABEL}</FieldLabel>
+                  <Input
+                    id={phoneId}
+                    type="tel"
+                    maxLength={30}
+                    aria-describedby={errors.phone ? `${phoneId}-error` : `${phoneId}-hint`}
+                    aria-invalid={Boolean(errors.phone)}
+                    disabled={isPending}
+                    {...form.register("phone", {
+                      maxLength: { value: 30, message: STUDENT_MESSAGES.PHONE_MAX_LENGTH },
+                    })}
+                  />
+                  <FieldDescription id={`${phoneId}-hint`}>
+                    {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
+                  </FieldDescription>
+                  <FieldError id={`${phoneId}-error`} errors={[errors.phone]} />
+                </Field>
+
+                <Field data-invalid={Boolean(errors.date_of_birth)}>
+                  <FieldLabel htmlFor={dateOfBirthId}>{STUDENT_FORM_MESSAGES.DATE_OF_BIRTH_OPTIONAL_LABEL}</FieldLabel>
+                  <Input
+                    id={dateOfBirthId}
+                    type="date"
+                    max={getTodayString()}
+                    aria-describedby={errors.date_of_birth ? `${dateOfBirthId}-error` : `${dateOfBirthId}-hint`}
+                    aria-invalid={Boolean(errors.date_of_birth)}
+                    disabled={isPending}
+                    {...form.register("date_of_birth", {
+                      pattern: { value: /^\d{4}-\d{2}-\d{2}$/, message: STUDENT_FORM_MESSAGES.DATE_OF_BIRTH_INVALID },
+                    })}
+                  />
+                  <FieldDescription id={`${dateOfBirthId}-hint`}>
+                    {STUDENT_FORM_MESSAGES.OPTIONAL_FIELD_HINT}
+                  </FieldDescription>
+                  <FieldError id={`${dateOfBirthId}-error`} errors={[errors.date_of_birth]} />
+                </Field>
+
+                {/* Discipline enrollment — create mode only */}
+                {!isEditing && disciplines.length > 0 && (
+                  <>
+                    <Controller
+                      control={form.control}
+                      name="discipline_ids"
+                      rules={{
+                        validate: (value) =>
+                          value.length >= 1 || ENROLLMENT_MESSAGES.MIN_ONE_DISCIPLINE,
+                      }}
+                      render={({ field, fieldState }) => (
+                        <Field data-invalid={Boolean(fieldState.error)}>
+                          <FieldLabel>{ENROLLMENT_MESSAGES.DISCIPLINES_LABEL}</FieldLabel>
+                          <div className="flex flex-col gap-2" role="group" aria-label={ENROLLMENT_MESSAGES.DISCIPLINES_LABEL}>
+                            {disciplines.map((discipline) => {
+                              const isChecked = field.value.includes(discipline.id)
+                              return (
+                                <label
+                                  key={discipline.id}
+                                  className="flex items-center gap-2 text-sm"
+                                >
+                                  <Checkbox
+                                    checked={isChecked}
+                                    onCheckedChange={(checked) => {
+                                      const next = checked
+                                        ? [...field.value, discipline.id]
+                                        : field.value.filter((id) => id !== discipline.id)
+                                      field.onChange(next)
+                                    }}
+                                    disabled={isPending}
+                                  />
+                                  {discipline.name}
+                                </label>
+                              )
+                            })}
+                          </div>
+                          <FieldError errors={[fieldState.error]} />
+                        </Field>
+                      )}
+                    />
+
+                    <Field data-invalid={Boolean(errors.enrolled_at)}>
+                      <FieldLabel htmlFor={enrolledAtId}>{ENROLLMENT_MESSAGES.ENROLLED_AT_LABEL}</FieldLabel>
+                      <Input
+                        id={enrolledAtId}
+                        type="date"
+                        max={getTodayString()}
+                        aria-describedby={errors.enrolled_at ? `${enrolledAtId}-error` : undefined}
+                        aria-invalid={Boolean(errors.enrolled_at)}
+                        disabled={isPending}
+                        {...form.register("enrolled_at")}
+                      />
+                      <FieldError id={`${enrolledAtId}-error`} errors={[errors.enrolled_at]} />
+                    </Field>
+
+                    <Controller
+                      control={form.control}
+                      name="billing_mode"
+                      render={({ field }) => (
+                        <Field>
+                          <FieldLabel htmlFor={billingModeId}>
+                            {ENROLLMENT_MESSAGES.BILLING_MODE_LABEL}
+                          </FieldLabel>
+                          <div
+                            id={billingModeId}
+                            role="radiogroup"
+                            aria-label={ENROLLMENT_MESSAGES.BILLING_MODE_LABEL}
+                            className="flex flex-col gap-2"
+                          >
+                            <label className="flex items-center gap-2 text-sm">
+                              <input
+                                type="radio"
+                                name={`${billingModeId}-billing-mode`}
+                                value="monthly"
+                                className="accent-primary"
+                                checked={field.value === "monthly"}
+                                onChange={() => field.onChange("monthly")}
+                                disabled={isPending}
+                              />
+                              {ENROLLMENT_MESSAGES.BILLING_MODE_MONTHLY}
+                            </label>
+                            <label className="flex items-center gap-2 text-sm">
+                              <input
+                                type="radio"
+                                name={`${billingModeId}-billing-mode`}
+                                value="per_class"
+                                className="accent-primary"
+                                checked={field.value === "per_class"}
+                                onChange={() => field.onChange("per_class")}
+                                disabled={isPending}
+                              />
+                              {ENROLLMENT_MESSAGES.BILLING_MODE_PER_CLASS}
+                            </label>
+                          </div>
+                        </Field>
+                      )}
+                    />
+                  </>
+                )}
+              </FieldGroup>
+            </SheetBody>
 
             <SheetFooter>
               <SheetClose render={<Button type="button" variant="outline" disabled={isPending} />}>

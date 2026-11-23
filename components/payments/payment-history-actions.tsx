@@ -21,6 +21,7 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -189,40 +190,42 @@ export function PaymentHistoryActions({
             <SheetTitle>{PAYMENT_MESSAGES.CORRECTION_TITLE}</SheetTitle>
             <SheetDescription>{PAYMENT_MESSAGES.REGISTER_MONTHLY_DESCRIPTION}</SheetDescription>
           </SheetHeader>
-          <form onSubmit={handleEdit} className="flex flex-col gap-4 px-4">
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor={`payment-amount-${record.id}`}>{PAYMENT_MESSAGES.AMOUNT_LABEL}</FieldLabel>
-                <Input id={`payment-amount-${record.id}`} type="number" min="0" step="0.01" value={amount} onChange={(event) => setAmount(event.target.value)} required />
-              </Field>
-              {record.kind === PAYMENT_HISTORY_KIND.MONTHLY ? (
-                <>
-                  <Field>
-                    <FieldLabel htmlFor={`payment-period-start-${record.id}`}>{PAYMENT_MESSAGES.FIRST_MONTH_LABEL}</FieldLabel>
-                    <Input id={`payment-period-start-${record.id}`} type="month" value={periodStart} onChange={(event) => setPeriodStart(event.target.value)} required />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor={`payment-period-end-${record.id}`}>{PAYMENT_MESSAGES.LAST_MONTH_LABEL}</FieldLabel>
-                    <Input id={`payment-period-end-${record.id}`} type="month" value={periodEnd} onChange={(event) => setPeriodEnd(event.target.value)} required />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor={`payment-date-${record.id}`}>{PAYMENT_MESSAGES.PAYMENT_DATE_LABEL}</FieldLabel>
-                    <Input id={`payment-date-${record.id}`} type="date" value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} required />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor={`payment-note-${record.id}`}>{PAYMENT_MESSAGES.NOTE_LABEL}</FieldLabel>
-                    <Input id={`payment-note-${record.id}`} value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} />
-                  </Field>
-                </>
-              ) : (
+          <form onSubmit={handleEdit} className="flex min-h-0 flex-1 flex-col">
+            <SheetBody>
+              <FieldGroup>
                 <Field>
-                  <FieldLabel htmlFor={`class-date-${record.id}`}>{PAYMENT_MESSAGES.CLASS_DATE_LABEL}</FieldLabel>
-                  <Input id={`class-date-${record.id}`} type="date" value={classDate} onChange={(event) => setClassDate(event.target.value)} required />
+                  <FieldLabel htmlFor={`payment-amount-${record.id}`}>{PAYMENT_MESSAGES.AMOUNT_LABEL}</FieldLabel>
+                  <Input id={`payment-amount-${record.id}`} type="number" min="0" step="0.01" value={amount} onChange={(event) => setAmount(event.target.value)} required />
                 </Field>
-              )}
-              {error && <FieldError>{error}</FieldError>}
-            </FieldGroup>
-            <SheetFooter className="px-0">
+                {record.kind === PAYMENT_HISTORY_KIND.MONTHLY ? (
+                  <>
+                    <Field>
+                      <FieldLabel htmlFor={`payment-period-start-${record.id}`}>{PAYMENT_MESSAGES.FIRST_MONTH_LABEL}</FieldLabel>
+                      <Input id={`payment-period-start-${record.id}`} type="month" value={periodStart} onChange={(event) => setPeriodStart(event.target.value)} required />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor={`payment-period-end-${record.id}`}>{PAYMENT_MESSAGES.LAST_MONTH_LABEL}</FieldLabel>
+                      <Input id={`payment-period-end-${record.id}`} type="month" value={periodEnd} onChange={(event) => setPeriodEnd(event.target.value)} required />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor={`payment-date-${record.id}`}>{PAYMENT_MESSAGES.PAYMENT_DATE_LABEL}</FieldLabel>
+                      <Input id={`payment-date-${record.id}`} type="date" value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} required />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor={`payment-note-${record.id}`}>{PAYMENT_MESSAGES.NOTE_LABEL}</FieldLabel>
+                      <Input id={`payment-note-${record.id}`} value={note} maxLength={500} onChange={(event) => setNote(event.target.value)} />
+                    </Field>
+                  </>
+                ) : (
+                  <Field>
+                    <FieldLabel htmlFor={`class-date-${record.id}`}>{PAYMENT_MESSAGES.CLASS_DATE_LABEL}</FieldLabel>
+                    <Input id={`class-date-${record.id}`} type="date" value={classDate} onChange={(event) => setClassDate(event.target.value)} required />
+                  </Field>
+                )}
+                {error && <FieldError>{error}</FieldError>}
+              </FieldGroup>
+            </SheetBody>
+            <SheetFooter>
               <SheetClose render={<Button type="button" variant="outline" disabled={isPending} />}>{COMMON_MESSAGES.CANCEL}</SheetClose>
               <Button type="submit" disabled={isPending}>{isPending ? PAYMENT_MESSAGES.SAVING : COMMON_MESSAGES.SAVE}</Button>
             </SheetFooter>
