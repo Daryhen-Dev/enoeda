@@ -34,33 +34,35 @@ export function MarketingPromociones() {
         aria-labelledby="promociones-hero-heading"
         className="relative overflow-hidden border-b-2 border-marketing-section-border bg-marketing-surface px-5 pb-16 pt-31 sm:px-8 sm:pb-24 lg:px-16 lg:pb-32 lg:pt-39"
       >
-        <div className="mx-auto max-w-360">
-          <h1 className={HERO_HEADLINE_CLASSES} id="promociones-hero-heading">
+        <div className="mx-auto max-w-360 lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+          <h1 className={`lg:col-span-8 ${HERO_HEADLINE_CLASSES}`} id="promociones-hero-heading">
             <span className="block">{PROMOCION_HEADLINE[0]}</span>
             <span className="block">{PROMOCION_HEADLINE[1]}</span>
             <span className="block text-marketing-accent">{PROMOCION_HEADLINE[2]}</span>
           </h1>
 
-          <p className="mt-8 max-w-md border-l-2 border-marketing-accent pl-5 font-marketing-body text-sm leading-5 text-marketing-menu-foreground sm:text-base sm:leading-6">
-            {PROMOCION_SUPPORTING_LINE}{" "}
-            <span aria-hidden="true">·</span>{" "}
-            <span className="font-bold tracking-[0.08em] text-marketing-foreground">
-              {PROMOCION_HASHTAG}
-            </span>
-          </p>
+          <div className="mt-8 lg:col-span-4 lg:mb-1 lg:mt-0">
+            <p className="max-w-md border-l-2 border-marketing-accent pl-5 font-marketing-body text-sm leading-5 text-marketing-menu-foreground sm:text-base sm:leading-6">
+              {PROMOCION_SUPPORTING_LINE}{" "}
+              <span aria-hidden="true">·</span>{" "}
+              <span className="font-bold tracking-[0.08em] text-marketing-foreground">
+                {PROMOCION_HASHTAG}
+              </span>
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a className={PRIMARY_ACTION_CLASSES} href={MARKETING_WHATSAPP_PROMOCIONES_URL}>
-              QUIERO EL SEGUNDO GRATIS
-            </a>
-            {/* Raw public file: a plain anchor so the browser downloads it. */}
-            <a
-              className={promocionesStyles.flyerLink}
-              download
-              href={MARKETING_PROMOCION_FLYER_PATH}
-            >
-              DESCARGAR EL FOLLETO
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a className={PRIMARY_ACTION_CLASSES} href={MARKETING_WHATSAPP_PROMOCIONES_URL}>
+                QUIERO EL SEGUNDO GRATIS
+              </a>
+              {/* Raw public file: a plain anchor so the browser downloads it. */}
+              <a
+                className={promocionesStyles.flyerLink}
+                download
+                href={MARKETING_PROMOCION_FLYER_PATH}
+              >
+                DESCARGAR EL FOLLETO
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -81,9 +83,8 @@ export function MarketingPromociones() {
               EN CLASE.
             </h2>
             <p className={`max-w-lg lg:col-span-5 ${BODY_TEXT_CLASSES}`}>
-              El folleto lista seis líneas, y las seis se trabajan en el mismo tatami, con el mismo
-              sensei y la misma progresión por grados: la promoción cambia lo que pagas, no lo que
-              aprendes.
+              Las seis se trabajan en el mismo tatami, con el mismo sensei y la misma progresión
+              por grados: la promoción cambia lo que pagás, no lo que aprendés.
             </p>
           </div>
 

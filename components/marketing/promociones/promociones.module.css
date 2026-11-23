@@ -11,10 +11,10 @@
 }
 
 .disciplineRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
+  column-gap: 1.25rem;
   border-bottom: 2px solid var(--marketing-foreground);
   padding: 1.25rem 0;
 }
@@ -72,14 +72,7 @@
 
 @media (min-width: 640px) {
   .disciplineRow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1.5rem;
     padding: 1.5rem 0;
-  }
-
-  .disciplineDetail {
-    max-width: 22rem;
-    text-align: right;
   }
 }
 
