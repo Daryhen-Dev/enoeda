@@ -227,9 +227,20 @@ describe("MarketingCopaEnoeda — interactive category explorer", () => {
 })
 
 describe("CopaEnoedaPage — route wrapper", () => {
-  it("exports metadata and renders the landing component", () => {
+  it("exports metadata with Open Graph and Twitter logo preview and renders the landing component", () => {
     expect(metadata.title).toContain("III Copa Keinosuke Enoeda")
     expect(metadata.description).toBeTruthy()
+    expect(metadata.openGraph?.images).toEqual([
+      expect.objectContaining({
+        url: "/media/og-enoeda-logo.jpg",
+        width: 1200,
+        height: 630,
+      }),
+    ])
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: ["/media/og-enoeda-logo.jpg"],
+    })
     expect(typeof CopaEnoedaPage).toBe("function")
   })
 })

@@ -33,9 +33,27 @@ const shojumaru = Shojumaru({
   weight: "400",
 });
 
+const OG_DEFAULT_IMAGE = {
+  url: "/media/og-enoeda-logo.jpg",
+  width: 1200,
+  height: 630,
+  alt: "ENOEDA Dojo — Cuerpo, Mente y Espíritu",
+} as const;
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.enoedadojo.com"),
   title: APPLICATION_METADATA_MESSAGES.TITLE,
   description: APPLICATION_METADATA_MESSAGES.DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "es_EC",
+    siteName: "ENOEDA Dojo",
+    images: [OG_DEFAULT_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [OG_DEFAULT_IMAGE.url],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
