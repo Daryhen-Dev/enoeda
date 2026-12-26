@@ -5,6 +5,7 @@ export const MARKETING_NAVIGATION = [
   { href: "/karate", label: "Karate" },
   { href: "/kickboxing", label: "Kickboxing" },
   { href: "/promociones", label: "Promociones" },
+  { href: "/copa-enoeda", label: "Copa Enoeda" },
   { href: "/#maestros", label: "Maestros" },
   { href: "/#sedes", label: "Sedes" },
 ] as const

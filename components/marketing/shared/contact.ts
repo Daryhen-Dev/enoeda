@@ -22,6 +22,14 @@ export const MARKETING_WHATSAPP_PROMOCIONES_URL = getMarketingWhatsAppUrl(
   "Hola, quiero aprovechar la promoción de ENOEDA Dojo: pagando un mes recibo el segundo gratis."
 )
 
+export const MARKETING_WHATSAPP_COPA_URL = getMarketingWhatsAppUrl(
+  "Hola, quiero recibir información sobre la III Copa Keinosuke Enoeda (delegaciones e inscripciones)."
+)
+
 /** Shareable flyer of the running promotion (printed/social artwork). */
 export const MARKETING_PROMOCION_FLYER_PATH =
   "/media/promociones/segundo-mes-gratis.jpg"
+
+/** Official categories PDF for the III Copa Keinosuke Enoeda. */
+export const MARKETING_COPA_CATEGORIES_PDF_PATH =
+  "/media/copa-enoeda/categorias-iii-copa-keinosuke-enoeda.pdf"

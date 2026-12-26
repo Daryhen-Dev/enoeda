@@ -66,6 +66,7 @@ export const PUBLIC_PATHS = [
   "/kickboxing",
   "/legado",
   "/promociones",
+  "/copa-enoeda",
   "/login",
   "/auth",
   "/api/auth",

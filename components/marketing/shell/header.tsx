@@ -88,25 +88,25 @@ export function MarketingHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b-4 border-marketing-menu-border bg-marketing-surface/85 backdrop-blur-lg">
-      <div className="mx-auto flex h-18 max-w-360 items-center justify-between px-5 sm:px-8 lg:px-16">
+      <div className="mx-auto flex h-18 max-w-360 items-center justify-between gap-4 px-5 sm:px-8 lg:px-10 xl:px-14">
         <Link
           aria-label="Ir al inicio de ENOEDA Dojo"
           className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marketing-menu-foreground"
           href="/"
           ref={headerHomeLinkRef}
         >
-          <span className="font-marketing-logo text-2xl whitespace-nowrap text-marketing-accent">
+          <span className="font-marketing-logo text-xl xl:text-2xl whitespace-nowrap text-marketing-accent">
             Enoeda Dojo
           </span>
         </Link>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <nav aria-label="Navegación principal">
-            <ul className="flex items-center gap-8">
+        <div className="hidden min-w-0 items-center gap-3 lg:gap-4 xl:gap-5 md:flex">
+          <nav aria-label="Navegación principal" className="min-w-0">
+            <ul className="flex items-center gap-2.5 lg:gap-4 xl:gap-5">
               {MARKETING_NAVIGATION.map((item) => (
                 <li key={item.href}>
                   <a
-                    className="relative inline-block font-marketing-body text-sm font-bold uppercase tracking-[0.14em] text-marketing-menu-foreground transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-marketing-menu-border after:opacity-80 after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none hover:text-marketing-menu-border hover:after:scale-x-100 focus-visible:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-marketing-menu-foreground"
+                    className="relative inline-block whitespace-nowrap font-marketing-body text-xs font-bold uppercase tracking-[0.06em] lg:tracking-[0.09em] xl:text-sm xl:tracking-[0.1em] text-marketing-menu-foreground transition-colors motion-reduce:transition-none after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-marketing-menu-border after:opacity-80 after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none hover:text-marketing-menu-border hover:after:scale-x-100 focus-visible:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-marketing-menu-foreground"
                     href={item.href}
                   >
                     {item.label}
@@ -117,7 +117,7 @@ export function MarketingHeader() {
           </nav>
           <a
             aria-label="Escribir por WhatsApp"
-            className="inline-flex min-h-11 items-center border-2 border-marketing-menu-border bg-marketing-accent px-3 py-2 font-marketing-display text-xl tracking-[0.04em] text-marketing-foreground transition-colors hover:bg-marketing-menu-foreground hover:text-marketing-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marketing-menu-foreground motion-reduce:transition-none"
+            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border-2 border-marketing-menu-border bg-marketing-accent px-2.5 py-1.5 font-marketing-display text-lg xl:px-3 xl:py-2 xl:text-xl tracking-[0.04em] text-marketing-foreground transition-colors hover:bg-marketing-menu-foreground hover:text-marketing-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marketing-menu-foreground motion-reduce:transition-none"
             href={MARKETING_WHATSAPP_URL}
           >
             ESCRIBIR

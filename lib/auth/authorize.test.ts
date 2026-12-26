@@ -141,6 +141,13 @@ describe("configuration", () => {
     expect(isPublicPath("/promociones")).toBe(true);
   });
 
+  it("PUBLIC_PATHS exposes the Copa Enoeda tournament landing without a session", () => {
+    expect(PUBLIC_PATHS).toContain("/copa-enoeda");
+    expect(isPublicPath("/copa-enoeda")).toBe(true);
+    expect(isPublicPath("/copa-enoeda/inscripcion")).toBe(true);
+    expect(isPublicPath("/copa-enoedax")).toBe(false);
+  });
+
   it("PUBLIC_PATHS includes root and authentication paths", () => {
     expect(PUBLIC_PATHS).toContain("/");
     expect(PUBLIC_PATHS).toContain("/login");

@@ -11,6 +11,7 @@ describe("MARKETING_NAVIGATION", () => {
       "/karate",
       "/kickboxing",
       "/promociones",
+      "/copa-enoeda",
       "/#maestros",
       "/#sedes",
     ])
@@ -24,6 +25,7 @@ describe("MARKETING_NAVIGATION", () => {
       "Karate",
       "Kickboxing",
       "Promociones",
+      "Copa Enoeda",
       "Maestros",
       "Sedes",
     ])
